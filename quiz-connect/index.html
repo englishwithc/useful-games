@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Connect</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{font-family:'Trebuchet MS','Segoe UI',system-ui,sans-serif;color:var(--tx);background:radial-gradient(900px 600px at 8% -10%,var(--gl),transparent 60%),radial-gradient(800px 500px at 100% 0%,var(--gl),transparent 55%),linear-gradient(180deg,var(--bg1),var(--bg2) 45%,var(--bg3));min-height:100vh;padding:14px clamp(10px,2vw,26px) 30px;overflow-x:hidden}
+body[data-theme="arena"]{--bg1:#050811;--bg2:#0b1325;--bg3:#050811;--gl:rgba(37,99,235,.28);--c1:#0f1c30;--c2:#070d19;--in:#040a14;--ac:#ffd166;--ac2:#9b5c00;--acT:#2b1600;--tx:#f8fafc;--mut:#b7c2d6;--ln:rgba(255,209,102,.22);--f1:#1e293b;--f2:#0f172a;--p1:#e63946;--p1d:#7f1d1d;--p2:#3b82f6;--p2d:#1e3a8a;--p3:#10b981;--p3d:#065f46;--p4:#a855f7;--p4d:#581c87}
+body[data-theme="christmas"]{--bg1:#06111a;--bg2:#0a2232;--bg3:#06111a;--gl:rgba(31,138,112,.38);--c1:#0f2a30;--c2:#08181f;--in:#040e14;--ac:#ffd166;--ac2:#9b5c00;--acT:#2b1600;--tx:#fff7ec;--mut:#d3c3b2;--ln:rgba(255,209,102,.25);--f1:#6b3b1e;--f2:#241008;--p1:#e63946;--p1d:#7f1d1d;--p2:#7dd3fc;--p2d:#0369a1;--p3:#1f8a70;--p3d:#0e5c4a;--p4:#f4a51c;--p4d:#9b5c00}
+body[data-theme="halloween"]{--bg1:#0a0510;--bg2:#1a0a24;--bg3:#0a0510;--gl:rgba(124,58,237,.3);--c1:#1c1030;--c2:#0c0618;--in:#06030f;--ac:#ff8c42;--ac2:#7a3300;--acT:#1a0800;--tx:#f5efff;--mut:#b8a9d9;--ln:rgba(255,140,66,.25);--f1:#2a1a3a;--f2:#120a1c;--p1:#ff6b35;--p1d:#8a2f0a;--p2:#a78bfa;--p2d:#4c1d95;--p3:#4ade80;--p3d:#166534;--p4:#f472b6;--p4d:#9d174d}
+body[data-theme="newyear"]{--bg1:#030722;--bg2:#0b1447;--bg3:#030722;--gl:rgba(192,132,252,.28);--c1:#101c4a;--c2:#060a24;--in:#03061a;--ac:#ffd700;--ac2:#8a6a00;--acT:#1f1800;--tx:#f8faff;--mut:#c0c8e8;--ln:rgba(255,215,0,.25);--f1:#1e2a6a;--f2:#0a1038;--p1:#f472b6;--p1d:#9d174d;--p2:#38bdf8;--p2d:#0369a1;--p3:#a3e635;--p3d:#365314;--p4:#c4b5fd;--p4d:#4c1d95}
+body[data-theme="easter"]{--bg1:#1b2a2a;--bg2:#2a4a44;--bg3:#1b2a2a;--gl:rgba(52,211,153,.22);--c1:#223a36;--c2:#12201e;--in:#0d1816;--ac:#ffd166;--ac2:#9b5c00;--acT:#2b1600;--tx:#f4fbf7;--mut:#b9ccc4;--ln:rgba(255,209,102,.25);--f1:#3a5a52;--f2:#1c2e2a;--p1:#ff8fa3;--p1d:#9d174d;--p2:#7dd3fc;--p2d:#0369a1;--p3:#fbbf24;--p3d:#92400e;--p4:#c4b5fd;--p4d:#5b21b6}
+body[data-theme="spring"]{--bg1:#1a1f2e;--bg2:#2a3450;--bg3:#1a1f2e;--gl:rgba(244,114,182,.22);--c1:#233050;--c2:#121a2c;--in:#0b1120;--ac:#f9a8d4;--ac2:#9d3a6a;--acT:#2b0a18;--tx:#fbf7ff;--mut:#c5bfd9;--ln:rgba(249,168,212,.3);--f1:#3a2a5a;--f2:#1a102c;--p1:#f472b6;--p1d:#9d174d;--p2:#4ade80;--p2d:#166534;--p3:#fbbf24;--p3d:#92400e;--p4:#60a5fa;--p4d:#1e3a8a}
+body[data-theme="summer"]{--bg1:#041c26;--bg2:#0a3a4a;--bg3:#041c26;--gl:rgba(45,212,191,.25);--c1:#0a2a38;--c2:#04141e;--in:#020e14;--ac:#fde047;--ac2:#854d0e;--acT:#221a00;--tx:#f7fdff;--mut:#b5d6e0;--ln:rgba(253,224,71,.25);--f1:#0e4a5a;--f2:#06202c;--p1:#fb923c;--p1d:#9a3412;--p2:#38bdf8;--p2d:#0369a1;--p3:#facc15;--p3d:#854d0e;--p4:#f472b6;--p4d:#9d174d}
+body[data-theme="autumn"]{--bg1:#1a100a;--bg2:#3a1d0e;--bg3:#1a100a;--gl:rgba(230,57,70,.2);--c1:#3a2412;--c2:#1e1008;--in:#120a04;--ac:#fbbf24;--ac2:#854d0e;--acT:#221a00;--tx:#fff7ec;--mut:#d9c3b0;--ln:rgba(251,191,36,.25);--f1:#6b3b1e;--f2:#241008;--p1:#e63946;--p1d:#7f1d1d;--p2:#f59e0b;--p2d:#78350f;--p3:#1f8a70;--p3d:#0e5c4a;--p4:#c084fc;--p4d:#6b21a8}
+body[data-theme="winter"]{--bg1:#071018;--bg2:#0f2a3c;--bg3:#071018;--gl:rgba(125,211,252,.25);--c1:#12303f;--c2:#081822;--in:#040e16;--ac:#bae6fd;--ac2:#0369a1;--acT:#04121c;--tx:#f0fbff;--mut:#b5d0dd;--ln:rgba(186,230,253,.25);--f1:#1e4a5c;--f2:#0a1c28;--p1:#7dd3fc;--p1d:#0369a1;--p2:#e63946;--p2d:#7f1d1d;--p3:#f4a51c;--p3d:#9b5c00;--p4:#a78bfa;--p4d:#4c1d95}
+.amb{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.amb i{position:absolute;border-radius:50%;animation:amb linear infinite}
+.amb i.sq{border-radius:2px}
+.amb i.tw{animation:twk ease-in-out infinite alternate}
+@keyframes amb{to{transform:translate(var(--dx,0),var(--dy,110vh)) rotate(var(--rot,0deg))}}
+@keyframes twk{from{opacity:.15;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+.topbar{max-width:1240px;margin:0 auto 10px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(18px,2.2vw,28px);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.45);white-space:nowrap}
+.brand .tag{font-size:.45em;letter-spacing:2px;color:var(--acT);background:var(--ac);padding:4px 8px;border-radius:999px;transform:rotate(-2deg)}
+.hud{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{position:relative;display:flex;align-items:center;gap:6px;background:var(--in);border:1px solid var(--ln);padding:6px 9px;border-radius:999px;font-weight:800;font-size:12px}
+.chip .coins{color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.active{border-color:var(--ac);box-shadow:0 0 0 2px rgba(255,209,102,.15),0 0 20px rgba(255,209,102,.2)}
+.chip.active::after{content:'TURN';position:absolute;top:-9px;right:8px;font-size:8px;letter-spacing:1.4px;background:var(--ac);color:var(--acT);padding:2px 6px;border-radius:999px;font-weight:900}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.15);vertical-align:middle}
+.d1{background:var(--p1)}.d2{background:var(--p2)}.d3{background:var(--p3)}.d4{background:var(--p4)}
+.pill{background:var(--in);border:1px solid rgba(255,255,255,.14);padding:7px 10px;border-radius:999px;font-weight:800;font-size:12px;white-space:nowrap}
+.pill.blitz{border-color:var(--ac);color:var(--ac)}
+.icon-btn{background:var(--in);border:1px solid rgba(255,255,255,.14);color:var(--tx);border-radius:999px;width:36px;height:36px;font-size:17px;cursor:pointer}
+.icon-btn:hover{border-color:var(--ac)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.03fr);gap:18px;max-width:1240px;margin:0 auto;align-items:start;position:relative;z-index:1}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--ln);border-radius:24px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.45);position:relative;overflow:hidden}
+.qcard{min-height:430px}
+.qcard.fx-ok{animation:okG .6s}
+.qcard.fx-bad{animation:badG .6s}
+@keyframes okG{30%{box-shadow:0 0 0 4px #4ade80,0 0 40px #4ade80}}
+@keyframes badG{30%{box-shadow:0 0 0 4px #fb7185,0 0 40px #fb7185}}
+body.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translate(-6px,2px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,-1px)}}
+body.flash::after{content:'';position:fixed;inset:0;background:#fff;pointer-events:none;z-index:60;animation:fade .35s forwards}
+@keyframes fade{to{opacity:0}}
+.pt{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:95;animation:fly .8s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.qtop{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.qmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qtype,.qworth,.tpill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.15)}
+.qtype,.qworth{color:var(--ac);border-color:var(--ln)}
+.tpill{color:var(--tx);font-variant-numeric:tabular-nums}
+.tpill.danger{color:#fb7185;border-color:#fb7185;animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{filter:brightness(1.4)}}
+.tbar{height:7px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-bottom:12px}
+.tbar i{display:block;height:100%;width:100%;background:var(--ac);border-radius:inherit}
+.tbar.danger i{background:#fb7185}
+.prompt{font-size:clamp(20px,2.2vw,28px);line-height:1.4;font-weight:900;margin:4px 0 16px;white-space:pre-wrap}
+.gin{width:170px;margin:0 4px;padding:4px 10px;background:var(--in);border:2px solid var(--ac);border-radius:10px;color:var(--tx);font:inherit;font-weight:900;font-size:.9em;outline:none;text-align:center}
+.options{display:grid;gap:10px;margin:6px 0 12px}
+.option{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:var(--in);border:1px solid rgba(255,255,255,.13);color:var(--tx);border-radius:15px;padding:12px 13px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;line-height:1.35;transition:transform .08s,border-color .15s}
+.option:hover:not(:disabled){border-color:var(--ac);transform:translateY(-1px)}
+.option:disabled{cursor:default}
+.options.waiting .option{opacity:.5}
+.opt-letter{flex:0 0 auto;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:rgba(255,209,102,.15);color:var(--ac);font-size:12px;font-weight:900}
+.option.correct{border-color:#4ade80;background:rgba(22,101,52,.45)}
+.option.wrong{border-color:#fb7185;background:rgba(127,29,29,.45)}
+.option.cpu-pick::after{content:'CPU pick';margin-left:auto;align-self:center;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:#1d4ed8;color:#fff;border-radius:999px;padding:3px 8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.answer-input{flex:1;min-width:0;background:var(--in);border:2px solid rgba(255,255,255,.2);border-radius:14px;padding:12px 13px;color:var(--tx);font:inherit;font-weight:800;font-size:17px;outline:none}
+.answer-input:focus,.tin:focus,.import-text:focus{border-color:var(--ac)}
+.hint{display:flex;align-items:baseline;gap:10px;margin-top:10px;flex-wrap:wrap}
+.hint span{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mut);font-weight:900}
+.hint b{color:var(--tx);font-size:22px;letter-spacing:4px}
+.tips{background:var(--in);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px 13px;margin:6px 0 12px;font-size:14px;line-height:1.45}
+.tips b{color:var(--ac)}
+.tips ul{margin:4px 0 0 18px;padding:0}
+button{font:inherit}
+.primary{background:var(--ac);color:var(--acT);border:none;border-radius:14px;padding:12px 16px;font-weight:900;cursor:pointer;box-shadow:0 5px 0 var(--ac2),0 12px 24px rgba(0,0,0,.28);transition:transform .06s,box-shadow .06s}
+.primary:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ac2)}
+.primary:disabled{filter:grayscale(.6);cursor:not-allowed;box-shadow:none}
+.wide{width:100%;margin-top:10px}
+.ghostbtn{background:transparent;border:1.5px solid rgba(255,255,255,.3);color:var(--tx);border-radius:14px;padding:11px 16px;font-weight:900;font-size:14px;cursor:pointer}
+.ghostbtn:hover{border-color:var(--ac)}
+.btn2{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:var(--tx);border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer}
+.btn2:hover{border-color:var(--ac)}
+.btn2.danger{color:#fecaca;border-color:rgba(251,113,133,.4)}
+.muted{color:var(--mut)}
+.small{font-size:12px;font-weight:600}
+.feedback{margin-top:12px}
+.verdict{font-size:19px;font-weight:900;margin-bottom:6px}
+.verdict.ok{color:#4ade80}
+.verdict.bad{color:#fb7185}
+.expected{background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:9px 11px;font-weight:900;font-size:16px;line-height:1.4;margin:6px 0;overflow-wrap:anywhere}
+.expected span{color:var(--ac);font-size:11px;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:2px}
+.expected small{font-weight:600;color:var(--mut)}
+.why{color:var(--mut);font-size:14px;line-height:1.45}
+.turn-result{margin-top:8px;font-size:14px;background:rgba(255,209,102,.08);border-left:3px solid var(--ac);padding:8px 10px;border-radius:0 10px 10px 0;line-height:1.45}
+.turn-result b{color:var(--ac)}
+.banner{background:var(--in);border:1px solid var(--ln);border-left:5px solid var(--ac);border-radius:14px;padding:11px 13px;font-size:14px;line-height:1.45;min-height:52px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.banner .muted{font-weight:600}
+.ptimer{margin:0 0 10px;background:var(--in);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:9px;font-size:12px;font-weight:900}
+.ptimer .bar{flex:1;height:7px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden}
+.ptimer .bar i{display:block;height:100%;width:100%;background:var(--ac);border-radius:inherit}
+.ptimer.danger{border-color:#fb7185;color:#fb7185}
+.ptimer.danger .bar i{background:#fb7185}
+.board-frame{background:linear-gradient(145deg,var(--f1),var(--f2));border:4px solid var(--ac);border-radius:28px;padding:clamp(8px,1.2vw,14px);box-shadow:0 22px 55px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,255,255,.15);margin:12px 0}
+.board{display:grid;gap:clamp(3px,.55vw,7px);padding:clamp(6px,1vw,10px);background:var(--c2);border-radius:20px;box-shadow:inset 0 4px 14px rgba(0,0,0,.6);user-select:none}
+.cell{position:relative;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 38%,var(--bg1) 55%,var(--f2));box-shadow:inset 0 5px 9px rgba(0,0,0,.6);overflow:hidden;transition:background .15s}
+.board.live .cell{cursor:pointer}
+.board.live .cell:hover,.board.live .cell.colh{background:radial-gradient(circle at 50% 38%,var(--bg1) 45%,var(--f1))}
+.cell.tgt{box-shadow:inset 0 5px 9px rgba(0,0,0,.6),0 0 0 2px var(--ac),0 0 18px var(--ac);animation:pulse .8s ease-in-out infinite alternate;cursor:crosshair}
+.cell.win{outline:3px solid #fff;outline-offset:-3px;animation:winP .6s ease-in-out infinite alternate;z-index:2}
+@keyframes winP{to{filter:drop-shadow(0 0 14px var(--ac))}}
+.disk{position:absolute;inset:7%;border-radius:50%;border:2px solid rgba(255,255,255,.75);box-shadow:inset 0 -5px 8px rgba(0,0,0,.4),inset 0 4px 6px rgba(255,255,255,.35),0 4px 8px rgba(0,0,0,.5)}
+.disk.p1{background:radial-gradient(circle at 34% 27%,#fff 0 9%,var(--p1) 22%,var(--p1) 55%,var(--p1d))}
+.disk.p2{background:radial-gradient(circle at 34% 27%,#fff 0 9%,var(--p2) 22%,var(--p2) 55%,var(--p2d))}
+.disk.p3{background:radial-gradient(circle at 34% 27%,#fff 0 9%,var(--p3) 22%,var(--p3) 55%,var(--p3d))}
+.disk.p4{background:radial-gradient(circle at 34% 27%,#fff 0 9%,var(--p4) 22%,var(--p4) 55%,var(--p4d))}
+.disk.drop{animation:dropIn .34s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes dropIn{0%{transform:translateY(-300%) scale(.94)}70%{transform:translateY(5%) scale(1.05)}100%{transform:none}}
+.powers{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--ln);border-radius:18px;padding:13px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:900;margin-bottom:9px}
+.ptitle .coins{color:var(--ac)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.power{text-align:left;background:var(--in);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:10px;color:var(--tx);cursor:pointer;display:grid;gap:4px;transition:border-color .15s,transform .08s}
+.power:hover:not(:disabled){border-color:var(--ac);transform:translateY(-1px)}
+.power:disabled{opacity:.4;cursor:not-allowed}
+.power .pemoji{font-size:21px}
+.power .pname{font-weight:900;font-size:13px}
+.power .pcost{color:var(--ac);font-weight:900;font-size:12px}
+.power .pdesc{color:var(--mut);font-size:11px;line-height:1.35}
+.pnote{color:var(--mut);font-size:12px;line-height:1.4;margin-top:8px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,18px);background:var(--ac);color:var(--acT);font-weight:900;padding:10px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:98;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:rgba(2,6,12,.86);backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:18px;z-index:70;overflow:auto}
+.overlay.hidden{display:none}
+#menuOverlay,#packOverlay{z-index:80}
+.panel{background:linear-gradient(180deg,var(--c1),var(--c2));border:1px solid var(--ln);border-radius:26px;padding:24px;max-width:820px;width:100%;box-shadow:0 30px 90px rgba(0,0,0,.7);position:relative;margin:auto}
+.panel h1{margin:0 0 4px;font-size:clamp(26px,4vw,42px);line-height:1.05;color:#fff}
+.panel .sub{color:var(--mut);margin:0 0 14px;font-weight:700;font-size:15px}
+.phead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg-opt{position:relative;cursor:pointer}
+.seg-opt input{position:absolute;opacity:0}
+.seg-opt span{display:inline-flex;padding:7px 11px;border:2px solid rgba(255,255,255,.15);border-radius:10px;font-weight:900;font-size:13px}
+.seg-opt:has(input:checked) span{border-color:var(--ac);background:rgba(255,209,102,.15);color:#fff}
+.sec{background:var(--in);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:12px;margin-bottom:10px}
+.sec h3{margin:0 0 8px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--ac)}
+.lbl{flex:1 1 150px;font-weight:700;font-size:13px}
+.sw{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:13px;font-weight:700;cursor:pointer}
+.sw input{width:17px;height:17px;accent-color:var(--ac)}
+.num,.tin,.selc{background:var(--c2);border:1px solid rgba(255,255,255,.2);color:var(--tx);border-radius:8px;padding:6px 8px;font:inherit;font-weight:800;font-size:13px}
+.num{width:70px;text-align:center}
+.tin{flex:1 1 200px;min-width:0}
+.name-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 14px}
+@media(max-width:560px){.name-grid{grid-template-columns:1fr}.panel{padding:16px}}
+.name-field label{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--ac);font-weight:900;margin-bottom:5px}
+.name-field input{width:100%;background:var(--in);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px;color:var(--tx);font:inherit;font-weight:800;outline:none}
+.cpu-name{background:var(--in);border:1px dashed rgba(255,255,255,.25);border-radius:12px;padding:10px 12px;font-weight:900}
+.rules{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:7px;font-size:13px;line-height:1.45}
+.rules li{background:var(--in);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:8px 11px}
+.rules b{color:var(--ac)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.tab{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);color:var(--tx);border-radius:999px;padding:8px 12px;font-weight:900;font-size:12px;cursor:pointer}
+.tab.active{border-color:var(--ac);color:#fff;background:rgba(255,209,102,.15)}
+.ltop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.pack-card{background:var(--in);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px 12px;margin-bottom:9px}
+.pmain{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pcheck{display:flex;align-items:center;gap:8px;cursor:pointer;min-width:0}
+.pcheck input{width:16px;height:16px;accent-color:var(--ac)}
+.ptitle2{font-weight:900;font-size:15px;overflow-wrap:anywhere}
+.badge{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;font-weight:900;padding:3px 7px;border-radius:999px;border:1px solid var(--ln);color:var(--ac);white-space:nowrap}
+.pcount{font-size:11px;font-weight:800;color:var(--mut);white-space:nowrap}
+.pdesc{font-size:12px;color:var(--mut);line-height:1.4;margin-top:5px}
+details.prev{margin-top:7px}
+details.prev summary{cursor:pointer;color:var(--ac);font-size:12px;font-weight:800}
+.plist{margin-top:7px;max-height:220px;overflow:auto;display:grid;gap:6px}
+.pq{background:rgba(255,255,255,.04);border-left:2px solid var(--ac);border-radius:0 8px 8px 0;padding:7px 9px}
+.pq .pp{font-size:12.5px;font-weight:800;line-height:1.35}
+.pq .pa{font-size:11.5px;color:var(--mut);line-height:1.35;margin-top:3px}
+.ttag{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--ac);border:1px solid var(--ln);border-radius:999px;padding:1px 5px;margin-left:5px}
+.import-text{width:100%;min-height:220px;background:var(--in);border:2px solid rgba(255,255,255,.18);border-radius:12px;padding:11px;color:var(--tx);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;resize:vertical;outline:none}
+.istatus{padding:10px 12px;border-radius:12px;font-size:13px;line-height:1.5;border:1px solid rgba(255,255,255,.12);background:var(--in);overflow-wrap:anywhere}
+.istatus:empty{display:none}
+.istatus.ok{border-color:#4ade80}
+.istatus.error{border-color:#fb7185;color:#fb7185}
+.istatus.warning{border-color:var(--ac);color:var(--ac)}
+.file-btn{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);color:var(--tx);border-radius:10px;padding:8px 12px;font-weight:800;font-size:12px;cursor:pointer;position:relative}
+.file-btn input{position:absolute;opacity:0;width:0;height:0}
+.prompt-box{margin:0;background:var(--in);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px;color:var(--tx);font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto}
+.end-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:12px 0 14px}
+.stat-card{background:var(--in);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px}
+.stat-card h3{margin:0 0 8px;font-size:15px;color:#fff}
+.stat-row{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed rgba(255,255,255,.12);padding:5px 0;font-size:13px}
+.stat-row:last-child{border-bottom:none}
+.stat-row b{color:var(--ac);white-space:nowrap}
+.end-actions{display:flex;gap:10px;flex-wrap:wrap}
+.end-actions .primary{flex:1 1 200px}
+.big-emoji{font-size:46px;display:block;margin-bottom:4px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:75}
+.confetti i{position:absolute;top:-24px;width:9px;height:15px;border-radius:2px;animation:cfall linear forwards}
+@keyframes cfall{to{transform:translateY(115vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body data-theme="arena">
+<div id="amb" class="amb" aria-hidden="true"></div>
+<header class="topbar">
+  <div class="brand">🎯 <span id="brandName">Quiz Connect</span><span class="tag">QUIZ ARENA</span></div>
+  <div class="hud">
+    <div id="chips" class="chips"></div>
+    <div id="turnChip" class="pill">Ready</div>
+    <div id="paceChip" class="pill"></div>
+    <button id="soundBtn" class="icon-btn" type="button" title="Sound on/off">🔊</button>
+    <button id="menuBtn" class="icon-btn" type="button" title="Settings" aria-label="Settings">☰</button>
+  </div>
+</header>
+<main>
+  <section id="qcard" class="card qcard" aria-live="polite"></section>
+  <section class="right">
+    <div id="banner" class="banner" aria-live="polite">Welcome!</div>
+    <div id="placeTimer" class="ptimer" hidden><span>⏱ Place your disc</span><div class="bar"><i id="placeFill"></i></div><b id="placeNum"></b></div>
+    <div class="board-frame"><div id="board" class="board" role="grid" aria-label="Connect board"></div></div>
+    <div id="powers" class="powers"></div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status"></div>
+<div id="overlay" class="overlay hidden"></div>
+<div id="menuOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Settings"></div>
+<div id="packOverlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="Question packs"></div>
+<script>
+(function(){
+'use strict';
+
+/* ================= helpers ================= */
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+function norm(s){return String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();}
+function shuffle(arr){var a=arr.slice(),i,j,t;for(i=a.length-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function lev(a,b){
+  if(a===b)return 0;
+  var m=a.length,n=b.length,i,j;
+  if(!m)return n;
+  if(!n)return m;
+  var prev=[],cur=[];
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){
+    cur=[i];
+    for(j=1;j<=n;j++){
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));
+    }
+    prev=cur;
+  }
+  return prev[n];
+}
+function pattern(ans){
+  return norm(ans).split(' ').map(function(w){
+    return w.split('').map(function(ch,i){return i?'_':ch;}).join(' ');
+  }).join('   ');
+}
+function setPath(obj,path,val){
+  var parts=path.split('.'),t=obj,i;
+  for(i=0;i<parts.length-1;i++){t=t[parts[i]];}
+  t[parts[parts.length-1]]=val;
+}
+function download(name,text,mime){
+  try{
+    var blob=new Blob([text],{type:mime||'application/json'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(url);},1500);
+  }catch(e){toast('Download failed in this browser.');}
+}
+function copyText(t){
+  var ok=function(){toast('Copied to clipboard.');};
+  var fallback=function(){
+    try{
+      var x=document.createElement('textarea');
+      x.value=t;x.style.position='fixed';x.style.opacity='0';
+      document.body.appendChild(x);x.select();
+      var r=document.execCommand('copy');
+      x.remove();
+      if(r)ok();else toast('Copy failed — select the text manually.');
+    }catch(e){toast('Copy failed.');}
+  };
+  if(navigator.clipboard&&window.isSecureContext){
+    navigator.clipboard.writeText(t).then(ok,fallback);
+  }else{fallback();}
+}
+function safeName(s){return String(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||'question-pack';}
+
+/* ================= themes ================= */
+var THEMES={
+  arena:{name:'Arena',title:'Quiz Connect',cpu:'Nova',cur:'🪙',curName:'coins',amb:'tw',ambColors:['#fff','#ffe9a8','#bde9ff'],conf:['#e63946','#ffd166','#3b82f6','#10b981','#fff']},
+  christmas:{name:'Christmas',title:'Five Golden Sweets',cpu:'Frosty',cur:'🍫',curName:'chocolate coins',amb:'snow',ambColors:['#fff'],conf:['#e63946','#ffd166','#1f8a70','#fff','#7dd3fc']},
+  halloween:{name:'Halloween',title:'Five Spooky Sweets',cpu:'Boo',cur:'🍬',curName:'candy',amb:'rise',ambColors:['#ff8c42','#ffb347','#f472b6'],conf:['#ff6b35','#a78bfa','#f472b6','#4ade80','#fff']},
+  newyear:{name:'New Year',title:'Five Midnight Sparks',cpu:'Sparky',cur:'✨',curName:'sparks',amb:'party',ambColors:['#ffd700','#f472b6','#38bdf8','#fff','#a3e635'],conf:['#ffd700','#f472b6','#38bdf8','#fff','#a3e635']},
+  easter:{name:'Easter',title:'Five Easter Eggs',cpu:'Hoppy',cur:'🥚',curName:'mini eggs',amb:'fall',ambColors:['#ff8fa3','#fff','#fbbf24','#c4b5fd'],conf:['#ff8fa3','#7dd3fc','#fbbf24','#fff','#c4b5fd']},
+  spring:{name:'Spring',title:'Five Spring Blossoms',cpu:'Breeze',cur:'🌸',curName:'petals',amb:'fall',ambColors:['#f9a8d4','#fff','#fde68a','#bbf7d0'],conf:['#f472b6','#4ade80','#fbbf24','#fff','#60a5fa']},
+  summer:{name:'Summer',title:'Five Summer Splashes',cpu:'Coral',cur:'🐚',curName:'shells',amb:'rise',ambColors:['#67e8f9','#fff','#fde047','#fbbf24'],conf:['#fb923c','#38bdf8','#facc15','#f472b6','#fff']},
+  autumn:{name:'Autumn',title:'Five Autumn Leaves',cpu:'Maple',cur:'🍁',curName:'leaves',amb:'fall',ambColors:['#e63946','#f59e0b','#fbbf24','#9a3412'],conf:['#e63946','#f59e0b','#fbbf24','#1f8a70','#fff']},
+  winter:{name:'Winter',title:'Five Frosty Flakes',cpu:'Frosty',cur:'❄️',curName:'snowflakes',amb:'snow',ambColors:['#fff','#e0f2fe','#bae6fd'],conf:['#7dd3fc','#e63946','#f4a51c','#fff','#a78bfa']}
+};
+
+/* ================= powers, presets, settings ================= */
+var POWERS=[
+  {id:'blast',n:'Blast',e:'💥',d:'Remove the top disc from any column.'},
+  {id:'snipe',n:'Snipe',e:'🎯',d:"Remove one of another player's discs."},
+  {id:'undermine',n:'Undermine',e:'🕳️',d:'Remove the bottom disc of a column.',c5:true},
+  {id:'convert',n:'Convert',e:'🔄',d:"Turn another player's disc into yours."},
+  {id:'wildcard',n:'Wildcard',e:'🪄',d:'Place a disc in any empty cell, even floating.',c5:true}
+];
+var POWERS_BY={};
+POWERS.forEach(function(p){POWERS_BY[p.id]=p;});
+var PRESETS={
+  classic:{win:4,qTimer:false,qTime:15,qGapTime:25,placeTimer:false,placeTime:10,speedBonus:false,coins:2,penalty:2,wrongPlace:'self',effects:'light',aiDelay:1200,aiSkill:0.5,
+    powers:{blast:true,snipe:true,undermine:false,convert:true,wildcard:false},costs:{blast:6,snipe:10,undermine:9,convert:15,wildcard:14}},
+  blitz:{win:5,qTimer:true,qTime:15,qGapTime:25,placeTimer:true,placeTime:10,speedBonus:true,coins:3,penalty:2,wrongPlace:'self',effects:'full',aiDelay:450,aiSkill:0.55,
+    powers:{blast:true,snipe:true,undermine:true,convert:true,wildcard:true},costs:{blast:5,snipe:8,undermine:9,convert:11,wildcard:14}}
+};
+var DEF_NAMES={1:'Ruby',2:'Sky',3:'Mint',4:'Violet'};
+var STORE_SET='qc5v2.set', STORE_PACKS='qc5v2.packs';
+var SET=null;
+function baseSettings(preset){
+  var p=PRESETS[preset];
+  return {
+    preset:preset, win:p.win,
+    qTimer:p.qTimer, qTime:p.qTime, qGapTime:p.qGapTime,
+    placeTimer:p.placeTimer, placeTime:p.placeTime, speedBonus:p.speedBonus,
+    coins:p.coins, penalty:p.penalty, wrongPlace:p.wrongPlace,
+    effects:p.effects, powersOn:true,
+    powers:Object.assign({},p.powers), costs:Object.assign({},p.costs),
+    qTypes:{mc:true,gap:true,speak:true}, speakMode:'self', speakCoins:true,
+    theme:'arena', sound:true
+  };
+}
+function loadSettings(){
+  var d=null;
+  try{d=JSON.parse(localStorage.getItem(STORE_SET)||'null');}catch(e){d=null;}
+  if(!d||!PRESETS[d.preset]){
+    SET=baseSettings('blitz');
+    var m=(new Date()).getMonth()+1;
+    var byM={3:'spring',4:'easter',5:'spring',6:'summer',7:'summer',8:'summer',9:'autumn',10:'halloween',11:'autumn',12:'christmas',1:'newyear'};
+    SET.theme=byM[m]||'winter';
+    saveSettings();
+    return;
+  }
+  var b=baseSettings(d.preset);
+  SET=Object.assign(b,d);
+  SET.powers=Object.assign({},b.powers,d.powers||{});
+  SET.costs=Object.assign({},b.costs,d.costs||{});
+  SET.qTypes=Object.assign({},b.qTypes,d.qTypes||{});
+  saveSettings();
+}
+function saveSettings(){try{localStorage.setItem(STORE_SET,JSON.stringify(SET));}catch(e){}}
+function isCustom(){
+  var p=PRESETS[SET.preset],k;
+  if(+SET.win!==p.win)return true;
+  if(!!SET.qTimer!==!!p.qTimer||+SET.qTime!==p.qTime||+SET.qGapTime!==p.qGapTime)return true;
+  if(!!SET.placeTimer!==!!p.placeTimer||+SET.placeTime!==p.placeTime)return true;
+  if(!!SET.speedBonus!==!!p.speedBonus)return true;
+  if(+SET.coins!==p.coins||+SET.penalty!==p.penalty)return true;
+  if(SET.wrongPlace!==p.wrongPlace)return true;
+  for(k in p.powers){if(!!SET.powers[k]!==!!p.powers[k])return true;}
+  for(k in p.costs){if(+SET.costs[k]!==p.costs[k])return true;}
+  return false;
+}
+function applyPreset(id){
+  if(!PRESETS[id])return;
+  var keep={powersOn:SET.powersOn,qTypes:SET.qTypes,speakMode:SET.speakMode,speakCoins:SET.speakCoins,theme:SET.theme,sound:SET.sound};
+  SET=Object.assign(baseSettings(id),keep);
+  saveSettings();
+  applyTheme();
+  if(!$('#menuOverlay').classList.contains('hidden'))renderMenu();
+}
+
+/* ================= built-in packs ================= */
+var BUILTIN=[
+{id:'b-general',name:'General Knowledge',description:'Science, world, arts and sport.',builtin:true,
+ categories:{science:{label:'Science',icon:'🔬'},world:{label:'World',icon:'🌍'},arts:{label:'Arts & Media',icon:'🎬'},sport:{label:'Sport',icon:'🏅'}},
+ questions:[
+  {id:'gk1',category:'science',type:'mc',prompt:'Which planet is called the Red Planet?',options:['Mars','Venus','Jupiter','Mercury'],answer:'Mars',why:'Iron oxide (rust) in the soil makes Mars look red.'},
+  {id:'gk2',category:'science',type:'mc',prompt:'At sea level, at what temperature does water boil?',options:['100 °C','50 °C','0 °C','200 °C'],answer:'100 °C',why:'Water boils at 100 °C at sea level. High up a mountain it boils a little cooler.'},
+  {id:'gk3',category:'world',type:'mc',prompt:'What is the capital city of Japan?',options:['Tokyo','Kyoto','Osaka','Seoul'],answer:'Tokyo',why:'Tokyo has been the capital since 1869. Before that it was Kyoto.'},
+  {id:'gk4',category:'world',type:'mc',prompt:'Which is the largest ocean on Earth?',options:['Pacific Ocean','Atlantic Ocean','Indian Ocean','Arctic Ocean'],answer:'Pacific Ocean',why:'The Pacific covers about a third of the planet.'},
+  {id:'gk5',category:'arts',type:'mc',prompt:'Who painted the Mona Lisa?',options:['Leonardo da Vinci','Van Gogh','Picasso','Monet'],answer:'Leonardo da Vinci',why:'Leonardo painted it in the early 1500s. It hangs in the Louvre in Paris.'},
+  {id:'gk6',category:'sport',type:'mc',prompt:'How many players from one team are on the field in a football match?',options:['11','9','10','12'],answer:'11',why:'Each team has eleven players, including the goalkeeper.'},
+  {id:'gk7',category:'science',type:'gap',prompt:'The largest planet in our solar system is ______.',answers:['Jupiter'],why:'Jupiter is more massive than all the other planets combined.'},
+  {id:'gk8',category:'world',type:'gap',prompt:'Barcelona is a city in ______.',answers:['Spain'],why:'Barcelona is on the Mediterranean coast of Spain.'},
+  {id:'gk9',category:'arts',type:'speak',prompt:'Talk for 30 seconds about a film you love.',tips:['Name the film','What happens in it?','Why do you like it?'],sample:'I really love Toy Story. It is about toys that come to life when nobody is watching. I like it because it is funny but also touching.'},
+  {id:'gk10',category:'world',type:'speak',prompt:'Describe your dream trip. Where would you go and what would you do?',tips:['Choose a place','How would you get there?','What would you see or do?'],sample:'I would love to go to Japan. I would fly to Tokyo, try the street food and visit the old temples in Kyoto.'}
+ ]},
+{id:'b-vocab',name:'English Vocabulary',description:'Word choice, phrasal verbs and idioms.',builtin:true,
+ categories:{vocab:{label:'Word Choice',icon:'📚'},phrasal:{label:'Phrasal Verbs',icon:'🧩'},idiom:{label:'Idioms',icon:'💬'}},
+ questions:[
+  {id:'ev1',category:'vocab',type:'mc',prompt:'Which word means "very tired"?',options:['Exhausted','Excited','Curious','Generous'],answer:'Exhausted',why:'Exhausted means extremely tired.'},
+  {id:'ev2',category:'vocab',type:'mc',prompt:'If a shop gives you a "refund", what do you get?',options:['Your money back','A higher price','A repair','A delivery'],answer:'Your money back',why:'A refund is money returned when you take something back.'},
+  {id:'ev3',category:'phrasal',type:'mc',prompt:'Which phrasal verb means "to find information in a book or online"?',options:['Look up','Look after','Look out','Look at'],answer:'Look up',why:'Look up a word = search for its meaning. Look after = take care of.'},
+  {id:'ev4',category:'phrasal',type:'mc',prompt:'What does "give up" mean?',options:['Stop trying','Start again','Stand up','Give a gift'],answer:'Stop trying',why:'It means stop trying. The opposite is keep going.'},
+  {id:'ev5',category:'idiom',type:'mc',prompt:'If something is "a piece of cake", it is ______.',options:['very easy','very sweet','very expensive','very cold'],answer:'very easy',why:'A piece of cake = something very easy.'},
+  {id:'ev6',category:'idiom',type:'mc',prompt:'What does "once in a blue moon" mean?',options:['Very rarely','Every day','At night','Very fast'],answer:'Very rarely',why:'Once in a blue moon = almost never.'},
+  {id:'ev7',category:'phrasal',type:'gap',prompt:'Please ______ off your shoes before coming in. (remove)',answers:['take'],why:'Take off = remove. The opposite is put on.'},
+  {id:'ev8',category:'idiom',type:'gap',prompt:"Complete the idiom: It's raining cats and ______.",answers:['dogs'],why:'Raining cats and dogs = raining very heavily.'},
+  {id:'ev9',category:'vocab',type:'speak',prompt:'Talk for 30 seconds about something you bought recently.',tips:['What was it?','Where did you buy it?','Was it worth the money?'],sample:'Last week I bought a new pair of trainers online. They were quite expensive, but they are really comfortable, so I think they were worth it.'},
+  {id:'ev10',category:'vocab',type:'speak',prompt:'Describe your best friend. What is he or she like?',tips:['Appearance','Character','What do you do together?'],sample:'My best friend is tall and funny. She is generous and always listens to me. We often play basketball or watch films together.'}
+ ]},
+{id:'b-grammar',name:'Grammar & Usage',description:'Tenses, word order and prepositions.',builtin:true,
+ categories:{tenses:{label:'Tenses',icon:'⏳'},wordorder:{label:'Word Order',icon:'🔤'},prep:{label:'Prepositions',icon:'📍'}},
+ questions:[
+  {id:'gr1',category:'tenses',type:'mc',prompt:"I ______ my keys yesterday, so I couldn't open the door.",options:['lost','lose','have lost','was losing'],answer:'lost',why:'"Yesterday" is a finished time, so use the past simple.'},
+  {id:'gr2',category:'tenses',type:'mc',prompt:'She ______ in London since 2019.',options:['has lived','lived','lives','is living'],answer:'has lived',why:'Since + a starting point takes the present perfect.'},
+  {id:'gr3',category:'tenses',type:'mc',prompt:'Look! The cat ______ on the sofa.',options:['is sleeping','sleeps','slept','has slept'],answer:'is sleeping',why:'"Look!" tells you it is happening now, so use the present continuous.'},
+  {id:'gr4',category:'wordorder',type:'mc',prompt:'Which question is correct?',options:['Where did you go last night?','Where you did go last night?','Where did you went last night?','Where went you last night?'],answer:'Where did you go last night?',why:'Question word + did + subject + base verb.'},
+  {id:'gr5',category:'wordorder',type:'mc',prompt:'Which phrase has the adjectives in the correct order?',options:['a lovely old wooden table','a wooden lovely old table','an old lovely wooden table','a lovely wooden old table'],answer:'a lovely old wooden table',why:'Opinion (lovely) → age (old) → material (wooden) → noun.'},
+  {id:'gr6',category:'prep',type:'mc',prompt:"I'm interested ______ photography.",options:['in','on','at','for'],answer:'in',why:'Interested in + noun or -ing form.'},
+  {id:'gr7',category:'tenses',type:'gap',prompt:'They ______ to the cinema every Friday. (go)',answers:['go'],why:'With "they", use the base form: go. He/she/it goes.'},
+  {id:'gr8',category:'prep',type:'gap',prompt:"I'm looking forward ______ the holidays.",answers:['to'],why:'Look forward to + noun or -ing form.'},
+  {id:'gr9',category:'tenses',type:'speak',prompt:'Talk for 30 seconds about what you did last weekend. Use the past simple.',tips:['Where were you?','Who were you with?','What did you do first, next, then?'],sample:'Last weekend I visited my grandparents. On Saturday we cooked lunch together and in the evening we played cards. On Sunday I met my friends in the park.'},
+  {id:'gr10',category:'tenses',type:'speak',prompt:'Describe your daily routine. Use the present simple and words like always, usually and never.',tips:['Morning','Afternoon or evening','Something you never do'],sample:'I always get up at seven. I usually have toast and coffee for breakfast, and I never eat meat. In the evening I often read before bed.'}
+ ]},
+{id:'b-clothes',name:'Clothes & Style',description:'Fit, suit, match, materials and shopping.',builtin:true,
+ categories:{style:{label:'Clothes',icon:'🧵'}},
+ questions:[
+  {id:'cl1',category:'style',type:'mc',prompt:"These boots are too small for me. They don't ______.",options:['fit','match','suit','go with'],answer:'fit',why:'Fit is about size. If shoes are the right size, they fit you.'},
+  {id:'cl2',category:'style',type:'mc',prompt:"I love this red hat, but red isn't my colour. It doesn't ______ me.",options:['suit','fit','match','try on'],answer:'suit',why:'Suit is about how something looks on you.'},
+  {id:'cl3',category:'style',type:'mc',prompt:'Your green gloves ______ your scarf — they are both bright green.',options:['match','fit','suit','try on'],answer:'match',why:'Match means "look good together" because they share a colour or style.'},
+  {id:'cl4',category:'style',type:'mc',prompt:"This winter jumper is ______ wool — it's really warm.",options:['made of','made in','done of','built with'],answer:'made of',why:'Made of + material. Made in + place.'},
+  {id:'cl5',category:'style',type:'gap',prompt:'A ______ is the part of a jacket or hoodie that covers your head.',answers:['hood','a hood'],why:'A hood covers your head. A hoodie is a jumper with a hood.'},
+  {id:'cl6',category:'style',type:'gap',prompt:'Jeans are made of a strong blue material called ______.',answers:['denim'],why:'Denim goes just before the noun: an oversized denim jacket.'}
+ ]},
+{id:'b-christmas',name:'Christmas',description:'Christmas trivia and words.',builtin:true,
+ categories:{trivia:{label:'Christmas Trivia',icon:'🎄'},words:{label:'Christmas Words',icon:'📚'}},
+ questions:[
+  {id:'x1',category:'trivia',type:'mc',prompt:"Which of Santa's reindeer has a shiny red nose?",options:['Rudolph','Dasher','Vixen','Comet'],answer:'Rudolph',why:'Rudolph was invented in 1939 for a colouring book.'},
+  {id:'x2',category:'trivia',type:'mc',prompt:'How does Santa traditionally get into a house?',options:['Down the chimney','Through the cat flap','Under the front door','By post'],answer:'Down the chimney',why:'The story says Santa comes down the chimney.'},
+  {id:'x3',category:'trivia',type:'mc',prompt:'In which season do people in Australia celebrate Christmas?',options:['Summer','Winter','Autumn','Spring'],answer:'Summer',why:'December is the start of summer in Australia.'},
+  {id:'x4',category:'words',type:'mc',prompt:'Before Christmas, people ______ presents in colourful paper.',options:['wrap','fry','iron','plant'],answer:'wrap',why:'To wrap a present means to cover it in paper.'},
+  {id:'x5',category:'words',type:'gap',prompt:'A Christmas song that people sing together is called a ______.',answers:['carol','a carol'],why:"Singing carols at people's doors is called carol singing."},
+  {id:'x6',category:'words',type:'gap',prompt:'An ______ calendar has 24 little doors.',answers:['advent'],why:'Advent is the four weeks before Christmas.'},
+  {id:'x7',category:'words',type:'speak',prompt:'What do you usually do at Christmas or in the winter holidays? Talk for 30 seconds.',tips:['Who do you spend it with?','What do you eat?','A tradition you love'],sample:'On Christmas Eve we decorate the tree and sing carols. On Christmas Day we open presents in the morning and then my whole family comes to our house for a big lunch.'}
+ ]},
+{id:'b-halloween',name:'Halloween',description:'A short Halloween quiz.',builtin:true,
+ categories:{hal:{label:'Halloween',icon:'🎃'}},
+ questions:[
+  {id:'h1',category:'hal',type:'mc',prompt:"Which vegetable is carved into a jack-o'-lantern?",options:['Pumpkin','Potato','Cabbage','Carrot'],answer:'Pumpkin',why:"A carved pumpkin with a candle inside is a jack-o'-lantern."},
+  {id:'h2',category:'hal',type:'mc',prompt:'What do children say when they knock on a door at Halloween?',options:['Trick or treat!','Happy Halloween!','Merry Christmas!','Please and thank you!'],answer:'Trick or treat!',why:'People give them sweets, a treat, or they risk a small trick.'},
+  {id:'h3',category:'hal',type:'mc',prompt:'Which animal is a classic companion of a witch?',options:['A black cat','A goldfish','A cow','A parrot'],answer:'A black cat',why:'In old stories, witches kept cats, toads and owls.'},
+  {id:'h4',category:'hal',type:'gap',prompt:'Halloween is on 31 ______.',answers:['October'],why:"The night before All Saints' Day, 1 November."},
+  {id:'h5',category:'hal',type:'gap',prompt:'A ghost that lives in a house is said to ______ it.',answers:['haunt'],why:'A haunted house is one where a ghost appears.'},
+  {id:'h6',category:'hal',type:'speak',prompt:'Do you like scary stories and films? Why or why not? Talk for 30 seconds.',tips:['Name an example','How does it make you feel?','Would you change anything?'],sample:"I don't really like horror films because I get scared easily. I prefer funny films. But I enjoy reading short ghost stories in the daytime."}
+ ]},
+{id:'b-newyear',name:'New Year',description:'A short New Year quiz.',builtin:true,
+ categories:{ny:{label:'New Year',icon:'🎆'}},
+ questions:[
+  {id:'n1',category:'ny',type:'mc',prompt:'Which month is named after Janus, the Roman god of beginnings?',options:['January','March','June','August'],answer:'January',why:'Janus had two faces: one looking back, one looking forward.'},
+  {id:'n2',category:'ny',type:'mc',prompt:"Which city has a famous ball drop at midnight on New Year's Eve?",options:['New York','Paris','Sydney','Tokyo'],answer:'New York',why:'The ball drops in Times Square every 31 December.'},
+  {id:'n3',category:'ny',type:'mc',prompt:"A promise to do something better in the new year is a New Year's ______.",options:['resolution','revolution','solution','permission'],answer:'resolution',why:'A resolution is a firm decision to do something.'},
+  {id:'n4',category:'ny',type:'gap',prompt:"The night of 31 December is called New Year's ______.",answers:['Eve'],why:'Eve means the day or evening before a festival.'},
+  {id:'n5',category:'ny',type:'gap',prompt:'In many countries, people watch ______ at midnight on New Year Eve.',answers:['fireworks'],why:'Fireworks are a traditional way to celebrate the new year.'},
+  {id:'n6',category:'ny',type:'speak',prompt:'Talk for 30 seconds about one resolution for this year. What will you do differently?',tips:['Choose one goal','Why is it important?','How will you start?'],sample:'This year my resolution is to read more. I want to read one book every month because I like stories and I want to learn new words.'}
+ ]},
+{id:'b-easter',name:'Easter',description:'A short Easter quiz.',builtin:true,
+ categories:{eas:{label:'Easter',icon:'🐰'}},
+ questions:[
+  {id:'e1',category:'eas',type:'mc',prompt:'Which animal is a symbol of Easter?',options:['Rabbit','Owl','Fox','Bear'],answer:'Rabbit',why:'The Easter bunny is said to bring eggs.'},
+  {id:'e2',category:'eas',type:'mc',prompt:'What do many children hunt for at Easter?',options:['Eggs','Socks','Stones','Shells'],answer:'Eggs',why:'An Easter egg hunt is a game of finding hidden chocolate eggs.'},
+  {id:'e3',category:'eas',type:'mc',prompt:'In the UK, people eat hot cross ______ at Easter.',options:['buns','beans','bread rolls','cakes'],answer:'buns',why:'Hot cross buns are spiced buns with a cross on top.'},
+  {id:'e4',category:'eas',type:'gap',prompt:'Easter is always on a ______.',answers:['Sunday'],why:'Easter Sunday celebrates the resurrection of Jesus.'},
+  {id:'e5',category:'eas',type:'gap',prompt:'In the northern hemisphere, Easter is in the season of ______.',answers:['spring'],why:'Easter falls between late March and late April, in spring.'},
+  {id:'e6',category:'eas',type:'speak',prompt:'What special foods do you eat in spring or at Easter? Talk for 30 seconds.',tips:['Name the food','When do you eat it?','Who makes it?'],sample:'At Easter we eat a lot of chocolate eggs, and my grandmother makes a special sweet bread. We usually have a big family lunch on Sunday with roast lamb and lots of vegetables.'}
+ ]},
+{id:'b-spring',name:'Spring',description:'A short spring quiz.',builtin:true,
+ categories:{sp:{label:'Spring',icon:'🌷'}},
+ questions:[
+  {id:'s1',category:'sp',type:'mc',prompt:'Which of these is a spring flower?',options:['Daffodil','Rose','Sunflower','Poinsettia'],answer:'Daffodil',why:'Daffodils are yellow flowers that bloom in early spring.'},
+  {id:'s2',category:'sp',type:'mc',prompt:'What do many birds do in spring?',options:['Build nests','Sleep all day','Fly south','Change colour'],answer:'Build nests',why:'Many birds build nests and lay eggs in spring.'},
+  {id:'s3',category:'sp',type:'mc',prompt:'In the northern hemisphere, which months are spring?',options:['March to May','June to August','September to November','December to February'],answer:'March to May',why:'Spring comes after winter and before summer.'},
+  {id:'s4',category:'sp',type:'gap',prompt:'Trees grow new ______ in spring.',answers:['leaves','leaf'],why:'Leaves bud and open as the days get warmer.'},
+  {id:'s5',category:'sp',type:'gap',prompt:'Complete the saying: April showers bring May ______.',answers:['flowers'],why:'The rain in April helps flowers bloom in May.'},
+  {id:'s6',category:'sp',type:'speak',prompt:'Describe a spring day outdoors. What can you see, hear and smell?',tips:['Colours and flowers','Sounds','Weather and smells'],sample:'On a spring day the park is full of pink and white flowers. I can hear birds singing and smell fresh grass. The weather is warm but a little windy.'}
+ ]},
+{id:'b-summer',name:'Summer',description:'A short summer quiz.',builtin:true,
+ categories:{su:{label:'Summer',icon:'🏖️'}},
+ questions:[
+  {id:'m1',category:'su',type:'mc',prompt:'Which month has the longest day in the northern hemisphere?',options:['June','July','August','May'],answer:'June',why:'The summer solstice is around 21 June.'},
+  {id:'m2',category:'su',type:'mc',prompt:'What do many people build on the beach?',options:['Sandcastles','Igloos','Towers of cards','Snowmen'],answer:'Sandcastles',why:'A sandcastle is made of wet sand.'},
+  {id:'m3',category:'su',type:'mc',prompt:'Which of these is a classic summer picnic fruit?',options:['Watermelon','Pumpkin','Chestnut','Orange'],answer:'Watermelon',why:'Watermelon is cool, sweet and full of water, perfect for hot days.'},
+  {id:'m4',category:'su',type:'gap',prompt:'You put ______ on your skin to protect it from the sun.',answers:['sunscreen','sun cream','sunscreen lotion'],why:'Sunscreen protects your skin from UV rays.'},
+  {id:'m5',category:'su',type:'gap',prompt:'An outdoor meal eaten on the grass or the beach is a ______.',answers:['picnic'],why:'A picnic is a meal you take outdoors to eat.'},
+  {id:'m6',category:'su',type:'speak',prompt:'Describe your perfect summer day. Talk for 30 seconds.',tips:['Morning','Afternoon','Evening'],sample:'My perfect summer day starts with a late breakfast on the balcony. In the afternoon I go swimming with my friends, and in the evening we have a barbecue in the garden.'}
+ ]},
+{id:'b-autumn',name:'Autumn',description:'A short autumn quiz.',builtin:true,
+ categories:{au:{label:'Autumn',icon:'🍂'}},
+ questions:[
+  {id:'a1',category:'au',type:'mc',prompt:'What is another name for autumn, used in the USA?',options:['Fall','Spring','Rainy season','Harvest'],answer:'Fall',why:'In American English the season is called fall.'},
+  {id:'a2',category:'au',type:'mc',prompt:'What happens to the leaves of many trees in autumn?',options:['They change colour and fall','They turn blue','They grow bigger','They stay the same'],answer:'They change colour and fall',why:'Less daylight makes leaves turn yellow, orange and red before they drop.'},
+  {id:'a3',category:'au',type:'mc',prompt:'Which fruit is picked in autumn in the UK?',options:['Apples','Strawberries','Watermelons','Bananas'],answer:'Apples',why:'Apple harvest time is late summer and autumn.'},
+  {id:'a4',category:'au',type:'gap',prompt:'A celebration of the food gathered in autumn is the ______ festival.',answers:['harvest'],why:'Harvest is the time when crops are gathered in.'},
+  {id:'a5',category:'au',type:'gap',prompt:'In autumn, the weather gets cooler and the days get ______.',answers:['shorter'],why:'After the summer solstice, daylight hours shrink until December.'},
+  {id:'a6',category:'au',type:'speak',prompt:'Describe the colours of autumn for 30 seconds. What is your favourite autumn colour?',tips:['Leaves','Sky and light','Your favourite colour'],sample:'In autumn the trees turn gold, red and brown. The sky is often grey and the light is soft in the evening. My favourite autumn colour is deep red, like maple leaves.'}
+ ]},
+{id:'b-winter',name:'Winter',description:'A short winter quiz.',builtin:true,
+ categories:{wi:{label:'Winter',icon:'⛄'}},
+ questions:[
+  {id:'w1',category:'wi',type:'mc',prompt:'Which month has the shortest day in the northern hemisphere?',options:['December','January','February','November'],answer:'December',why:'The winter solstice is around 21 December.'},
+  {id:'w2',category:'wi',type:'mc',prompt:'Which sport needs snow?',options:['Skiing','Surfing','Swimming','Tennis'],answer:'Skiing',why:'Skiers slide down snowy mountains.'},
+  {id:'w3',category:'wi',type:'mc',prompt:'What do many birds do before winter?',options:['Fly south','Sleep in nests','Grow thicker beaks','Turn white'],answer:'Fly south',why:'Migrating birds fly to warmer places for the winter.'},
+  {id:'w4',category:'wi',type:'gap',prompt:'A snowstorm with strong winds is called a ______.',answers:['blizzard'],why:'A blizzard is a severe snowstorm with strong winds.'},
+  {id:'w5',category:'wi',type:'gap',prompt:'Water freezes at ______ degrees Celsius.',answers:['0','zero'],why:'0 °C is the freezing point of water.'},
+  {id:'w6',category:'wi',type:'speak',prompt:'How do you keep warm in winter? Describe your winter clothes and routines for 30 seconds.',tips:['Clothes','At home','Outside'],sample:'In winter I wear a big warm coat, a woolly hat and gloves. At home I drink hot tea and put on thick socks. On very cold days I stay inside and read.'}
+ ]}
+];
+
+/* ================= import & validation ================= */
+function normalizePack(raw){
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return {err:'Each pack must be a JSON object.'};
+  var name=String(raw.pack||raw.name||raw.title||'').trim();
+  var qs=Array.isArray(raw.questions)?raw.questions:[];
+  if(!name)return {err:'A pack needs a name ("pack").'};
+  if(!qs.length)return {err:'Pack "'+name+'" has no questions.'};
+  var cats={};
+  function addCat(id,v){
+    if(typeof v==='string')cats[id]={label:v||id,icon:'📝'};
+    else if(v&&typeof v==='object')cats[id]={label:String(v.label||id),icon:String(v.icon||'📝')};
+    else cats[id]={label:id,icon:'📝'};
+  }
+  if(raw.categories&&typeof raw.categories==='object'){
+    if(Array.isArray(raw.categories)){
+      raw.categories.forEach(function(c){if(c&&c.id)addCat(String(c.id),c);});
+    }else{
+      Object.keys(raw.categories).forEach(function(k){addCat(k,raw.categories[k]);});
+    }
+  }
+  var questions=[],warn=[],skip=[],ids={};
+  qs.forEach(function(q,i){
+    var n=i+1;
+    if(!q||typeof q!=='object'||Array.isArray(q)){skip.push('Q'+n+': not an object');return;}
+    var prompt=String(q.prompt||q.question||'').trim();
+    if(!prompt){skip.push('Q'+n+': no prompt');return;}
+    var type=String(q.type||q.kind||'').toLowerCase().trim();
+    if(['mc','multiple','multiple-choice','multiplechoice','choice'].indexOf(type)>=0)type='mc';
+    else if(['gap','typed','type','text','open','short','fill'].indexOf(type)>=0)type='gap';
+    else if(['speak','speaking','discussion','talk'].indexOf(type)>=0)type='speak';
+    if(!type){
+      if(Array.isArray(q.options)||Array.isArray(q.choices))type='mc';
+      else if(q.tips||q.sample||q.modelAnswer)type='speak';
+      else type='gap';
+    }
+    if(type!=='mc'&&type!=='gap'&&type!=='speak'){skip.push('Q'+n+': unknown type "'+type+'"');return;}
+    var category=String(q.category||q.cat||'general').trim()||'general';
+    if(!cats[category])cats[category]={label:category.replace(/[-_]+/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();}),icon:'📝'};
+    var id=String(q.id||'').trim()||('q'+n);
+    while(ids[id])id+='_';
+    ids[id]=true;
+    var why=String(q.why||q.explanation||q.note||'').trim();
+    var out={id:id,category:category,type:type,prompt:prompt};
+    if(type==='mc'){
+      var src=Array.isArray(q.options)?q.options:(Array.isArray(q.choices)?q.choices:[]);
+      var options=src.map(function(o){return String(o==null?'':o).trim();});
+      if(options.length<2){skip.push('Q'+n+': needs at least 2 options');return;}
+      var emptyOpt=false;
+      options.forEach(function(o){if(!o)emptyOpt=true;});
+      if(emptyOpt){skip.push('Q'+n+': an option is empty');return;}
+      var seen={},dup=false;
+      options.forEach(function(o){var k=norm(o);if(seen[k])dup=true;seen[k]=true;});
+      if(dup){skip.push('Q'+n+': options must be different');return;}
+      var ans=q.answer;
+      if(typeof ans==='number'&&options[ans]!==undefined)ans=options[ans];
+      if(ans==null||String(ans).trim()==='')ans=options[0];
+      var ri=-1,a;
+      for(a=0;a<options.length;a++){if(norm(options[a])===norm(String(ans))){ri=a;break;}}
+      if(ri<0){skip.push('Q'+n+': "answer" is not one of the options');return;}
+      out.options=options;out.answer=options[ri];out.why=why;
+      if(options.length<3)warn.push('Q'+n+': only 2 options');
+      if(options.length>6)warn.push('Q'+n+': more than 6 options');
+    }else if(type==='gap'){
+      var srcA=Array.isArray(q.answers)?q.answers:(Array.isArray(q.accepted)?q.accepted:(q.answer!=null?[q.answer]:[]));
+      var answers=[];
+      srcA.forEach(function(x){var s=String(x==null?'':x).trim();if(s)answers.push(s);});
+      if(!answers.length){skip.push('Q'+n+': needs "answers"');return;}
+      out.answers=answers;out.why=why;out.placeholder=String(q.placeholder||'Type your answer…').trim();
+    }else{
+      var tips=[];
+      if(Array.isArray(q.tips)){q.tips.forEach(function(t){var s=String(t).trim();if(s)tips.push(s);});}
+      out.tips=tips;
+      out.sample=String(q.sample||q.modelAnswer||q.model||'').trim();
+      if(!out.sample&&!out.tips.length)warn.push('Q'+n+': no tips or sample answer');
+    }
+    if(type!=='speak'&&!why)warn.push('Q'+n+': no "why" explanation');
+    questions.push(out);
+  });
+  if(!questions.length)return {err:'No usable questions in "'+name+'". '+skip.join(' | ')};
+  return {
+    pack:{id:'imp-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*1e6).toString(36),name:name,description:String(raw.description||raw.desc||'').trim(),builtin:false,categories:cats,questions:questions},
+    warn:warn,skip:skip
+  };
+}
+function parseImport(text){
+  var d=null,perr=null;
+  try{d=JSON.parse(text);}catch(e){perr=e;}
+  if(d===null){
+    var a=text.indexOf('{'),b=text.lastIndexOf('}');
+    if(a>=0&&b>a){try{d=JSON.parse(text.slice(a,b+1));}catch(e2){}}
+  }
+  if(d===null){
+    var a2=text.indexOf('['),b2=text.lastIndexOf(']');
+    if(a2>=0&&b2>a2){try{d=JSON.parse(text.slice(a2,b2+1));}catch(e3){}}
+  }
+  if(d===null)return [{err:'That is not valid JSON'+(perr?' ('+perr.message+')':'')+'. Tip: ask the LLM to return ONLY the JSON object.'}];
+  var list;
+  if(Array.isArray(d)){
+    var looksLikePacks=(d.length>0);
+    d.forEach(function(x){if(!(x&&typeof x==='object'&&Array.isArray(x.questions)))looksLikePacks=false;});
+    list=looksLikePacks?d:[{pack:'Imported pack',questions:d}];
+  }else if(d&&Array.isArray(d.packs)&&!d.questions){
+    list=d.packs;
+  }else{
+    list=[d];
+  }
+  if(!list.length)return [{err:'No packs or questions found in that JSON.'}];
+  return list.map(normalizePack);
+}
+function packToExport(p){
+  return {
+    pack:p.name,
+    description:p.description||'',
+    categories:p.categories,
+    questions:p.questions.map(function(q){
+      var o={id:q.id,category:q.category,type:q.type,prompt:q.prompt};
+      if(q.type==='mc'){o.options=q.options.slice();o.answer=q.answer;}
+      else if(q.type==='gap'){o.answers=q.answers.slice();if(q.placeholder)o.placeholder=q.placeholder;}
+      else{o.tips=q.tips||[];o.sample=q.sample||'';}
+      o.why=q.why||'';
+      return o;
+    })
+  };
+}
+
+/* ================= imported pack storage ================= */
+var IMPORTED=[],ENABLED={};
+function loadPacks(){
+  try{
+    var d=JSON.parse(localStorage.getItem(STORE_PACKS)||'null');
+    if(d&&Array.isArray(d.packs)){IMPORTED=d.packs;ENABLED=d.en||{};}
+  }catch(e){}
+}
+function savePacks(){try{localStorage.setItem(STORE_PACKS,JSON.stringify({packs:IMPORTED,en:ENABLED}));}catch(e){}}
+function allPacks(){return BUILTIN.concat(IMPORTED);}
+function enabledCount(){
+  var n=0,k=0;
+  allPacks().forEach(function(p){if(ENABLED[p.id]!==false){n+=p.questions.length;k++;}});
+  return {q:n,packs:k};
+}
+function enabledSummary(){var c=enabledCount();return c.q+' questions enabled in '+c.packs+' packs';}
+function buildDeck(){
+  var groups=[];
+  allPacks().forEach(function(p){
+    if(ENABLED[p.id]===false)return;
+    var arr=[];
+    p.questions.forEach(function(q){
+      if(!SET.qTypes[q.type])return;
+      var c={};
+      Object.keys(q).forEach(function(k){c[k]=q[k];});
+      c._cat=p.categories[q.category]||{label:q.category,icon:'📝'};
+      c._pack=p.name;
+      arr.push(c);
+    });
+    if(arr.length)groups.push(shuffle(arr));
+  });
+  var deck=[],more=true;
+  while(more){
+    more=false;
+    shuffle(groups.map(function(_,i){return i;})).forEach(function(i){
+      if(groups[i].length){deck.push(groups[i].pop());more=true;}
+    });
+  }
+  return deck;
+}
+
+/* ================= game state ================= */
+var S={
+  board:[],rows:6,cols:7,win:4,
+  mode:'cpu',count:2,
+  names:{1:'Ruby',2:'Nova',3:'Mint',4:'Violet'},
+  gameId:0,phase:'intro',turn:1,turnNo:1,
+  coins:{},earned:{},lost:{},stats:{},
+  deck:[],cur:null,chooser:null,usedPower:false,powerOk:false,skipDrop:false,
+  target:null,winCells:[],lastDrop:null,aiBusy:false
+};
+function theme(){return THEMES[SET.theme]||THEMES.arena;}
+function money(n){return theme().cur+' '+n;}
+function isComp(p){return S.mode==='cpu'&&p===2;}
+function nextP(p){return p>=S.count?1:p+1;}
+function activePlayers(){var a=[],p;for(p=1;p<=S.count;p++)a.push(p);return a;}
+function emptyBoard(){
+  var a=[],r,c,row;
+  for(r=0;r<S.rows;r++){row=[];for(c=0;c<S.cols;c++)row.push(0);a.push(row);}
+  return a;
+}
+function applyDims(){
+  S.win=+SET.win;
+  S.rows=(S.win===5)?7:6;
+  S.cols=(S.win===5)?9:7;
+  buildBoard();
+}
+
+/* ================= sound ================= */
+var audioCtx=null;
+function beep(freq,dur,type,gain){
+  if(!SET.sound)return;
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    audioCtx=audioCtx||new AC();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||'sine';
+    o.frequency.value=freq;
+    g.gain.value=gain||0.04;
+    o.connect(g);g.connect(audioCtx.destination);
+    var t0=audioCtx.currentTime;
+    o.start(t0);
+    g.gain.setValueAtTime(gain||0.04,t0);
+    g.gain.exponentialRampToValueAtTime(0.0001,t0+(dur||0.08));
+    o.stop(t0+(dur||0.08)+0.02);
+  }catch(e){}
+}
+function sfxOk(){beep(660,.07);setTimeout(function(){beep(990,.09);},80);}
+function sfxBad(){beep(150,.18,'sawtooth',.05);}
+function sfxDrop(){beep(280,.07,'triangle',.05);}
+function sfxPower(){beep(520,.08,'triangle',.05);setTimeout(function(){beep(760,.1,'triangle',.05);},70);}
+function sfxWin(){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){beep(f,.16,'triangle',.05);},i*120);});}
+function sfxDraw(){[440,330,262].forEach(function(f,i){setTimeout(function(){beep(f,.16,'triangle',.04);},i*130);});}
+
+/* ================= toast & effects ================= */
+var toastTimer=null;
+function toast(msg){
+  var t=$('#toast');
+  if(!t)return;
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.classList.remove('show');},2200);
+}
+function burst(el,n,colors){
+  if(!el)return;
+  var b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2,i;
+  for(i=0;i<n;i++){
+    var p=document.createElement('i');
+    p.className='pt';
+    p.style.left=x+'px';p.style.top=y+'px';
+    var a=Math.random()*Math.PI*2,d=30+Math.random()*50;
+    p.style.setProperty('--dx',(Math.cos(a)*d)+'px');
+    p.style.setProperty('--dy',(Math.sin(a)*d-40)+'px');
+    p.style.background=colors[i%colors.length];
+    document.body.appendChild(p);
+    setTimeout((function(node){return function(){if(node.parentNode)node.parentNode.removeChild(node);};})(p),900);
+  }
+}
+function fx(kind){
+  if(SET.effects==='off')return;
+  var q=$('#qcard');
+  if(!q)return;
+  q.classList.remove('fx-ok','fx-bad');
+  void q.offsetWidth;
+  q.classList.add(kind==='ok'?'fx-ok':'fx-bad');
+  if(kind==='ok'&&SET.effects==='full')burst($('#coins'+S.turn),8,theme().conf);
+  if(kind==='bad'&&SET.effects==='full'){
+    document.body.classList.add('shake');
+    setTimeout(function(){document.body.classList.remove('shake');},450);
+  }
+}
+function fxPower(r,c){
+  if(SET.effects!=='full')return;
+  var b=$('#board');
+  var cell=b.children[r*S.cols+c];
+  if(cell)burst(cell,14,theme().conf);
+  document.body.classList.add('flash');
+  setTimeout(function(){document.body.classList.remove('flash');},360);
+}
+function confetti(){
+  if(SET.effects==='off')return;
+  var layer=document.createElement('div');
+  layer.className='confetti';
+  var i;
+  for(i=0;i<80;i++){
+    var s=document.createElement('i');
+    s.style.left=(Math.random()*100)+'%';
+    s.style.animationDelay=(Math.random()*1.4)+'s';
+    s.style.animationDuration=(2.5+Math.random()*2.5)+'s';
+    s.style.background=theme().conf[i%theme().conf.length];
+    layer.appendChild(s);
+  }
+  document.body.appendChild(layer);
+  setTimeout(function(){if(layer.parentNode)layer.parentNode.removeChild(layer);},6500);
+}
+function clearConfetti(){$$('.confetti').forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x);});}
+function buildAmbient(){
+  var a=$('#amb');
+  if(!a)return;
+  a.innerHTML='';
+  if(SET.effects==='off')return;
+  var t=theme(),k=t.amb,n=(SET.effects==='full'?34:14),i;
+  for(i=0;i<n;i++){
+    var e=document.createElement('i');
+    var s=2+Math.random()*4;
+    e.style.left=(Math.random()*100)+'%';
+    e.style.width=s+'px';e.style.height=s+'px';
+    e.style.background=t.ambColors[i%t.ambColors.length];
+    e.style.opacity=(0.3+Math.random()*0.5).toFixed(2);
+    if(k==='snow'){
+      e.style.top='-10px';
+      e.style.setProperty('--dx',(Math.random()*60-30)+'px');
+      e.style.setProperty('--dy','110vh');
+      e.style.animationDuration=(8+Math.random()*12)+'s';
+      e.style.animationDelay=(-Math.random()*20)+'s';
+    }else if(k==='rise'){
+      e.style.top='100%';
+      e.style.setProperty('--dx',(Math.random()*60-30)+'px');
+      e.style.setProperty('--dy','-110vh');
+      e.style.animationDuration=(7+Math.random()*10)+'s';
+      e.style.animationDelay=(-Math.random()*20)+'s';
+    }else if(k==='fall'||k==='party'){
+      e.style.top='-20px';
+      if(k==='party'){e.className='sq';e.style.height=(s+5)+'px';}
+      e.style.setProperty('--dx',(Math.random()*120-60)+'px');
+      e.style.setProperty('--dy','110vh');
+      e.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+      e.style.animationDuration=(6+Math.random()*8)+'s';
+      e.style.animationDelay=(-Math.random()*20)+'s';
+    }else{
+      e.className='tw';
+      e.style.top=(Math.random()*100)+'%';
+      e.style.animationDuration=(1.2+Math.random()*1.6)+'s';
+      e.style.animationDelay=(-Math.random()*3)+'s';
+    }
+    a.appendChild(e);
+  }
+}
+
+/* ================= timers ================= */
+var qTimer=null,qEndAt=0,qTotal=0,qPaused=null;
+var pTimer=null,pEndAt=0,pPaused=null;
+
+function startQTimer(dur){
+  stopQTimer();
+  qTotal=dur;
+  qEndAt=Date.now()+dur*1000;
+  var last=-1;
+  qTimer=setInterval(function(){
+    var left=(qEndAt-Date.now())/1000;
+    var fill=$('#tfill');
+    if(!fill){stopQTimer();return;}
+    fill.style.width=Math.max(0,(left/dur)*100)+'%';
+    var tn=$('#tnum');
+    if(tn)tn.textContent=Math.max(0,Math.ceil(left))+'s';
+    var dg=(left<=3);
+    var tb=$('#tbar'),tp=$('#tpill');
+    if(tb)tb.classList.toggle('danger',dg);
+    if(tp)tp.classList.toggle('danger',dg);
+    if(left<=0){stopQTimer();onTimeout();return;}
+    var sec=Math.ceil(left);
+    if(dg&&sec!==last){
+      last=sec;
+      if(SET.effects!=='off')beep(880,.05,'square',.03);
+    }
+  },100);
+}
+function stopQTimer(){
+  if(qTimer){clearInterval(qTimer);qTimer=null;}
+}
+function timeLeft(){return qTimer?Math.max(0,(qEndAt-Date.now())/1000):null;}
+function onTimeout(){
+  if(S.phase!=='question')return;
+  var card=S.cur;
+  finishAnswer(false,card,null,{timeout:true});
+}
+function startPTimer(sec){
+  stopPTimer();
+  var el=$('#placeTimer');
+  if(!el)return;
+  var total=sec||SET.placeTime;
+  pEndAt=Date.now()+total*1000;
+  el.hidden=false;
+  el.classList.remove('danger');
+  var fill=$('#placeFill'),numEl=$('#placeNum');
+  if(fill)fill.style.width='100%';
+  if(numEl)numEl.textContent=total+'s';
+  pTimer=setInterval(function(){
+    var left=(pEndAt-Date.now())/1000;
+    if(S.phase!=='placing'){stopPTimer();return;}
+    if(numEl)numEl.textContent=Math.max(0,Math.ceil(left))+'s';
+    if(fill)fill.style.width=Math.max(0,(left/total)*100)+'%';
+    el.classList.toggle('danger',left<=3);
+    if(left<=0){
+      stopPTimer();
+      toast('Time is up — random column!');
+      var cols=[],c;
+      for(c=0;c<S.cols;c++){if(landingRow(c)>=0)cols.push(c);}
+      if(cols.length)drop(cols[Math.floor(Math.random()*cols.length)]);
+    }
+  },100);
+}
+function stopPTimer(){
+  if(pTimer){clearInterval(pTimer);pTimer=null;}
+  var e=$('#placeTimer');
+  if(e){e.hidden=true;e.classList.remove('danger');}
+}
+function pauseAll(){
+  if(qTimer){qPaused=Math.max(0,(qEndAt-Date.now())/1000);stopQTimer();}
+  if(pTimer){pPaused=Math.max(0,(pEndAt-Date.now())/1000);stopPTimer();}
+}
+function resumeAll(){
+  if(qPaused!=null){
+    var d=qPaused;qPaused=null;
+    if(S.phase==='question'&&d>0.2)startQTimer(d);
+  }
+  if(pPaused!=null){
+    var d2=pPaused;pPaused=null;
+    if(S.phase==='placing'&&d2>0.2)startPTimer(d2);
+  }
+}
+
+/* ================= HUD & board ================= */
+function paceText(){
+  if(isCustom())return 'Custom · Connect '+SET.win;
+  return SET.preset==='classic'?'🧘 Classic · Connect 4':'⚡ Blitz · Connect 5';
+}
+function updateHud(){
+  var html='',p;
+  for(p=1;p<=S.count;p++){
+    html+='<div class="chip'+(S.phase!=='intro'&&S.phase!=='over'&&S.turn===p?' active':'')+'">';
+    html+='<span class="dot d'+p+'"></span><b>'+esc(S.names[p])+'</b>';
+    if(SET.powersOn)html+='<span class="coins" id="coins'+p+'">'+esc(money(S.coins[p]||0))+'</span>';
+    html+='</div>';
+  }
+  $('#chips').innerHTML=html;
+  $('#turnChip').textContent=S.phase==='over'?'Game over':(S.phase==='intro'?'Ready':('Turn '+S.turnNo+' · '+S.names[S.turn]));
+  $('#paceChip').textContent=paceText();
+  $('#paceChip').className='pill'+((SET.preset==='blitz'&&!isCustom())?' blitz':'');
+  document.title=theme().title;
+  $('#brandName').textContent=theme().title;
+  $('#soundBtn').textContent=SET.sound?'🔊':'🔇';
+}
+function buildBoard(){
+  var b=$('#board'),r,c,d;
+  b.innerHTML='';
+  b.style.gridTemplateColumns='repeat('+S.cols+',1fr)';
+  for(r=0;r<S.rows;r++){
+    for(c=0;c<S.cols;c++){
+      d=document.createElement('div');
+      d.className='cell';
+      d.dataset.r=r;d.dataset.c=c;
+      b.appendChild(d);
+    }
+  }
+}
+function renderBoard(){
+  var b=$('#board'),r,c,cell,cls,v,d;
+  var win={};
+  (S.winCells||[]).forEach(function(x){win[x[0]+','+x[1]]=true;});
+  var targets={};
+  if(S.target==='blast'||S.target==='undermine'){
+    for(c=0;c<S.cols;c++){
+      var rr=(S.target==='blast')?topIn(c):(S.board[S.rows-1][c]?S.rows-1:-1);
+      if(rr>=0)targets[rr+','+c]=true;
+    }
+  }
+  var other=(S.target==='snipe'||S.target==='convert');
+  var empt=(S.target==='wildcard');
+  var ld=S.lastDrop;
+  for(r=0;r<S.rows;r++){
+    for(c=0;c<S.cols;c++){
+      cell=b.children[r*S.cols+c];
+      cls='cell';
+      if(win[r+','+c])cls+=' win';
+      if(targets[r+','+c])cls+=' tgt';
+      if(other&&S.board[r][c]&&S.board[r][c]!==S.turn)cls+=' tgt';
+      if(empt&&!S.board[r][c])cls+=' tgt';
+      cell.className=cls;
+      cell.innerHTML='';
+      v=S.board[r][c];
+      if(v){
+        d=document.createElement('div');
+        d.className='disk p'+v+((ld&&ld.r===r&&ld.c===c)?' drop':'');
+        cell.appendChild(d);
+      }
+    }
+  }
+  b.classList.toggle('live',S.phase==='placing'&&!S.aiBusy&&!S.target&&!isComp(S.chooser));
+  b.classList.toggle('targeting',!!S.target);
+  S.lastDrop=null;
+}
+function topIn(c){var r;for(r=0;r<S.rows;r++){if(S.board[r][c])return r;}return -1;}
+function landingRow(c){var r;for(r=S.rows-1;r>=0;r--){if(!S.board[r][c])return r;}return -1;}
+function gravity(){
+  var c,r,vals,r2;
+  for(c=0;c<S.cols;c++){
+    vals=[];
+    for(r=S.rows-1;r>=0;r--){if(S.board[r][c])vals.push(S.board[r][c]);}
+    for(r2=S.rows-1;r2>=0;r2--){S.board[r2][c]=vals[S.rows-1-r2]||0;}
+  }
+}
+function isFull(){
+  return S.board.every(function(row){return row.every(function(v){return v;});});
+}
+function findLine(p){
+  var W=S.win,dirs=[[0,1],[1,0],[1,1],[1,-1]],r,c,d,dr,dc,cells,n,rr,cc;
+  for(r=0;r<S.rows;r++){
+    for(c=0;c<S.cols;c++){
+      if(S.board[r][c]!==p)continue;
+      for(d=0;d<dirs.length;d++){
+        dr=dirs[d][0];dc=dirs[d][1];
+        cells=[[r,c]];
+        for(n=1;n<W;n++){
+          rr=r+dr*n;cc=c+dc*n;
+          if(rr<0||rr>=S.rows||cc<0||cc>=S.cols||S.board[rr][cc]!==p)break;
+          cells.push([rr,cc]);
+        }
+        if(cells.length===W)return cells;
+      }
+    }
+  }
+  return null;
+}
+
+/* ================= CPU ================= */
+function lineAt(r,c,p){
+  var W=S.win,dirs=[[0,1],[1,0],[1,1],[1,-1]],d,k,n,rr,cc,dr,dc;
+  for(d=0;d<dirs.length;d++){
+    dr=dirs[d][0];dc=dirs[d][1];
+    n=1;
+    for(k=1;k<W;k++){
+      rr=r+dr*k;cc=c+dc*k;
+      if(rr<0||rr>=S.rows||cc<0||cc>=S.cols||S.board[rr][cc]!==p)break;
+      n++;
+    }
+    for(k=1;k<W;k++){
+      rr=r-dr*k;cc=c-dc*k;
+      if(rr<0||rr>=S.rows||cc<0||cc>=S.cols||S.board[rr][cc]!==p)break;
+      n++;
+    }
+    if(n>=W)return true;
+  }
+  return false;
+}
+function threatCount(p){
+  var t=0,c,r;
+  for(c=0;c<S.cols;c++){
+    r=landingRow(c);
+    if(r<0)continue;
+    S.board[r][c]=p;
+    if(lineAt(r,c,p))t++;
+    S.board[r][c]=0;
+  }
+  return t;
+}
+function chooseCol(piece){
+  var own=(piece===2),opp=3-piece,best=null,bestVal=own?(-1e9):1e9,c,r,v,t,oppWin;
+  for(c=0;c<S.cols;c++){
+    r=landingRow(c);
+    if(r<0)continue;
+    v=Math.random()*5;
+    S.board[r][c]=opp;
+    oppWin=lineAt(r,c,opp);
+    S.board[r][c]=piece;
+    if(lineAt(r,c,piece))v+=1000;
+    else{
+      t=threatCount(piece);
+      v+=t*40+(t>=2?140:0);
+      if(r-1>=0&&!S.board[r-1][c]){
+        S.board[r-1][c]=opp;
+        if(lineAt(r-1,c,opp))v-=800;
+        S.board[r-1][c]=0;
+      }
+    }
+    S.board[r][c]=0;
+    if(oppWin)v+=500;
+    if(own?v>bestVal:v<bestVal){bestVal=v;best=c;}
+  }
+  return best;
+}
+
+/* ================= turn flow ================= */
+function stakes(){
+  if(!SET.powersOn)return '';
+  var s='Correct +'+SET.coins;
+  if(SET.penalty>0)s+=' · Wrong −'+SET.penalty;
+  return s;
+}
+function rightIdx(card){
+  var n=norm(card.answer),i;
+  for(i=0;i<card.options.length;i++){
+    if(norm(card.options[i])===n)return i;
+  }
+  return 0;
+}
+function draw(){
+  if(!S.deck.length){
+    S.deck=buildDeck();
+    if(!S.deck.length)return null;
+  }
+  return S.deck.pop()||null;
+}
+function setBanner(html){$('#banner').innerHTML=html;}
+function passTurn(){
+  S.turn=nextP(S.turn);
+  S.turnNo++;
+  startTurn();
+}
+function startTurn(){
+  S.phase='question';
+  S.chooser=null;S.usedPower=false;S.powerOk=false;S.skipDrop=false;
+  S.target=null;S.winCells=[];S.aiBusy=false;S.lastDrop=null;
+  qPaused=null;pPaused=null;
+  stopPTimer();
+  var card=draw();
+  if(!card){
+    S.phase='intro';
+    toast('No questions available. Enable a pack or type in the packs menu.');
+    showLobby();
+    openLibrary('lib');
+    return;
+  }
+  S.cur=card;
+  var cpu=isComp(S.turn);
+  if(cpu){
+    setBanner('🤖 <b>'+esc(S.names[2])+'</b> is up. Think of your own answer first — then let '+esc(S.names[2])+' answer.');
+  }else{
+    setBanner('🎯 <b>'+esc(S.names[S.turn])+'</b>, it is your turn.'+(SET.powersOn?(' '+esc(stakes())+'. Correct answers unlock powers.'):' Answer the question, then place your disc.'));
+  }
+  renderQ(card);
+  updateHud();
+  renderPowers();
+  renderBoard();
+}
+function renderQ(card){
+  var cat=card._cat||{label:card.category,icon:'📝'};
+  var cpu=isComp(S.turn);
+  var timed=(SET.qTimer&&card.type!=='speak'&&!cpu);
+  var label;
+  if(card.type==='speak'){
+    label='Speaking · '+({self:'self-report',group:'others judge',teacher:'referee'})[SET.speakMode];
+  }else{
+    label=stakes()||'Answer the question';
+  }
+  var h='<div class="qtop"><span class="qtype">'+esc(cat.icon||'📝')+' '+esc(cat.label)+'</span><span class="qmeta"><span class="qworth">'+esc(label)+'</span>';
+  if(timed)h+='<span class="tpill" id="tpill">⏱ <span id="tnum"></span></span>';
+  h+='</span></div>';
+  if(timed)h+='<div class="tbar" id="tbar"><i id="tfill"></i></div>';
+  var P=esc(card.prompt);
+  var bl=(card.type==='gap')?P.indexOf('___'):-1;
+  if(bl>=0&&!cpu){
+    h+='<div class="prompt">'+P.slice(0,bl)+'<input id="gapIn" class="gin" maxlength="40" autocomplete="off" spellcheck="false">'+P.slice(bl+3)+'</div>';
+  }else if(bl>=0&&cpu){
+    h+='<div class="prompt">'+P.slice(0,bl)+'______'+P.slice(bl+3)+'</div>';
+  }else{
+    h+='<div class="prompt">'+P+'</div>';
+  }
+  if(card.type==='mc'){
+    var order=shuffle(card.options.map(function(_,i){return i;}));
+    h+='<div class="options'+(cpu?' waiting':'')+'">';
+    order.forEach(function(oi,pos){
+      h+='<button class="option" type="button" data-i="'+oi+'"'+(cpu?' disabled':'')+'><span class="opt-letter">'+('ABCDEF'[pos]||'')+'</span><span>'+esc(card.options[oi])+'</span></button>';
+    });
+    h+='</div>';
+  }else if(card.type==='gap'){
+    if(!cpu){
+      if(bl<0){
+        h+='<div class="row"><input id="gapIn" class="answer-input" type="text" placeholder="'+esc(card.placeholder||'Type your answer…')+'" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="goBtn" class="primary" type="button">Check</button></div>';
+      }else{
+        h+='<div class="row"><button id="goBtn" class="primary" type="button">Check</button></div>';
+      }
+      h+='<div class="hint"><span>💡 Hint</span><b>'+esc(pattern(card.answers[0]))+'</b></div>';
+    }
+  }else{
+    h+='<div class="tips"><b>Discussion tips</b><ul>';
+    (card.tips||[]).forEach(function(t){h+='<li>'+esc(t)+'</li>';});
+    h+='</ul></div>';
+  }
+  h+='<div id="fb" class="feedback"></div><div id="qfoot"></div>';
+  $('#qcard').innerHTML=h;
+
+  if(cpu){
+    $('#qfoot').innerHTML='<button class="primary wide" id="cpuBtn" type="button">🤖 Let '+esc(S.names[2])+' answer →</button>';
+    $('#cpuBtn').onclick=cpuAnswer;
+    return;
+  }
+  if(card.type==='mc'){
+    $$('#qcard .option').forEach(function(b){
+      b.onclick=function(){
+        var left=timeLeft();
+        stopQTimer();
+        finishAnswer(+b.dataset.i===rightIdx(card),card,+b.dataset.i,{left:left});
+      };
+    });
+  }else if(card.type==='gap'){
+    var inp=$('#gapIn');
+    var go=function(){answerGap(inp.value);};
+    $('#goBtn').onclick=go;
+    inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go();}};
+    setTimeout(function(){try{inp.focus();}catch(e){}},50);
+  }else{
+    var m=SET.speakMode;
+    var L=(m==='self')?['✅ I answered','↩️ Not yet']:(m==='group')?['✅ Good answer (others judge)','✖️ Needs more (others judge)']:['✅ Good (referee)','✖️ Needs more (referee)'];
+    $('#qfoot').innerHTML='<button class="primary wide" id="spOk" type="button">'+L[0]+'</button><button class="ghostbtn wide" id="spNo" type="button">'+L[1]+'</button>';
+    $('#spOk').onclick=function(){finishSpeak(true);};
+    $('#spNo').onclick=function(){finishSpeak(false);};
+  }
+  if(timed)startQTimer(card.type==='mc'?+SET.qTime:+SET.qGapTime);
+}
+function cpuAnswer(){
+  if(S.phase!=='question'||!isComp(S.turn))return;
+  var card=S.cur;
+  var skill=PRESETS[SET.preset].aiSkill||0.5;
+  var ok=(Math.random()<skill);
+  var pick=null;
+  if(card.type==='mc'){
+    var r=rightIdx(card),i;
+    if(ok)pick=r;
+    else{
+      var wrongs=[];
+      for(i=0;i<card.options.length;i++){if(i!==r)wrongs.push(i);}
+      pick=wrongs.length?wrongs[Math.floor(Math.random()*wrongs.length)]:r;
+    }
+  }
+  finishAnswer(ok,card,pick,{});
+}
+function answerGap(v){
+  if(S.phase!=='question')return;
+  v=String(v||'').trim();
+  if(!v){toast('Type an answer first.');return;}
+  var left=timeLeft();
+  stopQTimer();
+  finishAnswer(typedOK(S.cur,norm(v)),S.cur,null,{left:left,val:v});
+}
+function typedOK(card,n){
+  var i,na,wa;
+  for(i=0;i<card.answers.length;i++){
+    na=norm(card.answers[i]);
+    if(na===n)return true;
+    if(na.length>=6&&na.indexOf(' ')<0){
+      wa=n.split(' ');
+      if(wa.length===1&&Math.abs(na.length-n.length)<=1&&lev(na,n)<=1)return true;
+    }
+  }
+  return false;
+}
+function finishAnswer(ok,card,pick,info){
+  if(S.phase!=='question')return;
+  info=info||{};
+  stopQTimer();
+  S.phase='feedback';
+  var me=S.turn,cpu=isComp(me),gain=0,speed=false,pen=0;
+  if(ok){
+    speed=!!(SET.speedBonus&&info.left!=null&&qTotal>0&&info.left>=qTotal/2);
+    gain=(+SET.coins)+(speed?1:0);
+    if(SET.powersOn){S.coins[me]=(S.coins[me]||0)+gain;S.earned[me]=(S.earned[me]||0)+gain;}
+    S.stats[me].correct++;
+  }else{
+    pen=SET.powersOn?Math.min(S.coins[me]||0,+SET.penalty):0;
+    if(pen>0){S.coins[me]-=pen;S.lost[me]=(S.lost[me]||0)+pen;}
+    S.stats[me].wrong++;
+  }
+  S.chooser=(SET.wrongPlace==='next'&&!ok)?nextP(me):me;
+  S.powerOk=ok;
+  S.skipDrop=(!ok&&SET.wrongPlace==='skip');
+
+  if(card.type==='mc'){
+    var box=$('#qcard .options');
+    if(box)box.classList.remove('waiting');
+    var right=rightIdx(card);
+    $$('#qcard .option').forEach(function(b){
+      var i=+b.dataset.i;
+      b.disabled=true;
+      if(i===right)b.classList.add('correct');
+      if(cpu&&i===pick)b.classList.add('cpu-pick');
+      if(!cpu&&i===pick&&!ok)b.classList.add('wrong');
+    });
+  }else if(card.type==='gap'){
+    var inp=$('#gapIn'),gb=$('#goBtn');
+    if(inp)inp.disabled=true;
+    if(gb)gb.disabled=true;
+  }
+
+  var expected;
+  if(card.type==='mc'){
+    expected=esc(card.answer);
+  }else if(card.type==='gap'){
+    var alts=card.answers.slice(1);
+    expected=(info.val&&!ok?'<small>You wrote: '+esc(info.val)+'</small><br>':'')+esc(card.answers[0]);
+    if(alts.length)expected+=' <small>(also OK: '+esc(alts.join(', '))+')</small>';
+  }else{
+    expected=esc(card.sample||'—');
+  }
+
+  var verdict;
+  if(card.type==='speak'){
+    verdict=ok?('🤖 '+esc(S.names[2])+' answered'):('🤖 '+esc(S.names[2])+' skipped it');
+  }else if(ok){
+    verdict=cpu?('🤖 '+esc(S.names[2])+' is right!'):'✅ Correct!';
+  }else{
+    verdict=info.timeout?'⏱ Time is up!':(cpu?('🤖 '+esc(S.names[2])+' is wrong!'):'❌ Not quite.');
+  }
+
+  var who=S.chooser,whoCpu=isComp(who),cur=theme().cur,meTxt=(cpu?esc(S.names[2]):'You'),res;
+  if(S.skipDrop){
+    res='No disc is placed this turn. Play passes to the next player.';
+  }else if(who===me){
+    if(ok){
+      res=(SET.powersOn?(meTxt+(cpu?' earns':' earn')+' <b>'+gain+' '+cur+'</b>'+(speed?' (incl. +1 speed bonus)':'')+' and '+(cpu?'chooses':'choose')):(meTxt+(cpu?' chooses':' choose')))+' where '+(cpu?'its':'your')+' disc drops.';
+    }else{
+      res=meTxt+(cpu?' still chooses':' still choose')+' where '+(cpu?'its':'your')+' disc drops. No power this turn.';
+    }
+  }else{
+    res=esc(S.names[who])+' chooses where '+esc(S.names[me])+'\'s disc drops. Powers are off.';
+  }
+
+  var fb='<div class="verdict '+(ok?'ok':'bad')+'">'+verdict+'</div>';
+  fb+='<div class="expected"><span>Answer</span>'+expected+'</div>';
+  if(card.why)fb+='<div class="why">'+esc(card.why)+'</div>';
+  fb+='<div class="turn-result">'+res+'</div>';
+  $('#fb').innerHTML=fb;
+
+  var lbl;
+  if(S.skipDrop)lbl='Continue →';
+  else if(whoCpu)lbl='🤖 '+esc(S.names[2])+' places →';
+  else if(who===me)lbl='🍬 '+esc(S.names[who])+', place your disc →';
+  else lbl='🎁 '+esc(S.names[who])+', place for '+esc(S.names[me])+' →';
+  $('#qfoot').innerHTML='<button class="primary wide" id="nextBtn" type="button">'+lbl+'</button>';
+  $('#nextBtn').onclick=beginPlacing;
+
+  fx(ok?'ok':'bad');
+  if(ok)sfxOk();else sfxBad();
+  updateHud();
+  renderPowers();
+  renderBoard();
+}
+function finishSpeak(done){
+  if(S.phase!=='question')return;
+  var card=S.cur,me=S.turn;
+  stopQTimer();
+  S.phase='feedback';
+  if(done){
+    S.stats[me].speakOk++;
+    if(SET.powersOn&&SET.speakCoins){
+      S.coins[me]=(S.coins[me]||0)+(+SET.coins);
+      S.earned[me]=(S.earned[me]||0)+(+SET.coins);
+    }
+  }else{
+    S.stats[me].speakNo++;
+  }
+  S.chooser=me;
+  S.powerOk=done;
+  S.skipDrop=false;
+  var earn=(done&&SET.powersOn&&SET.speakCoins);
+  var fb='<div class="verdict '+(done?'ok':'bad')+'">'+(done?'✅ Answered':'↩️ Not yet — no coins lost')+'</div>';
+  if(card.sample)fb+='<div class="expected"><span>Sample answer</span>'+esc(card.sample)+'</div>';
+  fb+='<div class="turn-result">'+(earn?'<b>+'+SET.coins+' '+theme().cur+'</b> · ':'')+esc(S.names[me])+' places the disc'+(done&&SET.powersOn?' and may use a power':'')+'.</div>';
+  $('#fb').innerHTML=fb;
+  $('#qfoot').innerHTML='<button class="primary wide" id="nextBtn" type="button">🍬 '+esc(S.names[me])+', place your disc →</button>';
+  $('#nextBtn').onclick=beginPlacing;
+  if(done)fx('ok');
+  updateHud();
+  renderPowers();
+  renderBoard();
+}
+function beginPlacing(){
+  if(S.phase!=='feedback')return;
+  S.phase='placing';
+  S.target=null;
+  S.usedPower=false;
+  S.lastDrop=null;
+  if(S.skipDrop){
+    toast('No disc placed this turn.');
+    passTurn();
+    return;
+  }
+  if(isComp(S.chooser)){
+    S.aiBusy=true;
+    setBanner('🤖 <b>'+esc(S.names[2])+'</b> is choosing a column…');
+    updateHud();renderPowers();renderBoard();
+    var gid=S.gameId;
+    var delay=Math.max(150,+PRESETS[SET.preset].aiDelay||600);
+    setTimeout(function(){
+      if(S.gameId!==gid||S.phase!=='placing'||!S.aiBusy)return;
+      S.aiBusy=false;
+      var c=chooseCol(S.turn);
+      if(c===null){passTurn();return;}
+      drop(c);
+    },delay);
+    return;
+  }
+  if(S.chooser===S.turn){
+    setBanner('🍬 <b>'+esc(S.names[S.turn])+'</b>, use a power or choose a column.');
+  }else{
+    setBanner('🎁 <b>'+esc(S.names[S.chooser])+'</b>, choose a column for <b>'+esc(S.names[S.turn])+'</b>\'s disc. <span class="muted">Powers are off — this is a gift.</span>');
+  }
+  updateHud();renderPowers();renderBoard();
+  if(SET.placeTimer)startPTimer(+SET.placeTime);
+}
+function drop(c){
+  if(S.phase!=='placing')return;
+  stopPTimer();
+  var r=landingRow(c);
+  if(r<0){
+    toast('That column is full!');
+    if(SET.placeTimer)startPTimer(+SET.placeTime);
+    return;
+  }
+  S.board[r][c]=S.turn;
+  S.lastDrop={r:r,c:c};
+  sfxDrop();
+  renderBoard();
+  var w=findLine(S.turn);
+  if(w){S.winCells=w;endGame(S.turn);return;}
+  if(isFull()){endGame(0);return;}
+  passTurn();
+}
+function handleCell(r,c){
+  if(S.phase!=='placing'||S.aiBusy)return;
+  if(S.target){applyPower(r,c);return;}
+  drop(c);
+}
+
+/* ================= powers ================= */
+function renderPowers(){
+  var el=$('#powers');
+  if(!SET.powersOn){el.innerHTML='';el.hidden=true;return;}
+  el.hidden=false;
+  var who=S.turn,cur=theme().cur;
+  var can=(S.phase==='placing'&&S.chooser===who&&S.powerOk&&!S.usedPower&&!S.aiBusy&&!isComp(who));
+  var note;
+  if(S.phase==='placing'){
+    if(S.aiBusy)note=esc(S.names[2])+' is choosing…';
+    else if(S.chooser!==who)note='Powers are off — another player is placing this disc.';
+    else if(!S.powerOk)note='No power this turn (wrong answer).';
+    else if(S.usedPower)note='One power per turn — now drop your disc.';
+    else if(S.target)note='Pick a highlighted disc or cell.';
+    else note='Use one power before you drop, if you like.';
+  }else if(S.phase==='feedback'){
+    note='Press the button to continue.';
+  }else if(S.phase==='question'){
+    note='Answer correctly to unlock powers.';
+  }else{
+    note='Powers are bought with coins earned from correct answers.';
+  }
+  var h='<div class="ptitle"><span>'+cur+' '+esc(theme().curName)+'</span><span class="coins">'+esc(money(S.coins[who]||0))+'</span></div><div class="pgrid">';
+  POWERS.forEach(function(p){
+    if(p.c5&&S.win!==5)return;
+    if(!SET.powers[p.id])return;
+    var cost=+SET.costs[p.id];
+    var off=(!can||(S.coins[who]||0)<cost||!!S.target);
+    h+='<button class="power" type="button" data-id="'+p.id+'"'+(off?' disabled':'')+'><span class="pemoji">'+p.e+'</span><span class="pname">'+p.n+'</span><span class="pcost">'+cost+' '+cur+'</span><span class="pdesc">'+p.d+'</span></button>';
+  });
+  h+='</div><div class="pnote">'+note+'</div>';
+  el.innerHTML=h;
+  $$('.power',el).forEach(function(b){
+    b.onclick=function(){openPower(b.dataset.id);};
+  });
+}
+function openPower(id){
+  if(S.phase!=='placing'||S.aiBusy||S.usedPower||S.target)return;
+  if(!S.powerOk){toast('Powers need a correct answer.');return;}
+  if(!POWERS_BY[id])return;
+  var cost=+SET.costs[id];
+  if((S.coins[S.turn]||0)<cost){toast('Not enough '+theme().curName+'.');return;}
+  var r,c;
+  if(id==='snipe'||id==='convert'){
+    var hasOther=false;
+    for(r=0;r<S.rows&&!hasOther;r++){
+      for(c=0;c<S.cols;c++){
+        if(S.board[r][c]&&S.board[r][c]!==S.turn){hasOther=true;break;}
+      }
+    }
+    if(!hasOther){toast('No other players\' discs to target yet.');return;}
+  }
+  if(id==='blast'||id==='undermine'){
+    if(isFull()===false&&S.board.every(function(row){return row.every(function(v){return !v;});})){
+      toast('The board is empty.');return;
+    }
+  }
+  S.target=id;
+  var p=POWERS_BY[id];
+  var instr;
+  if(id==='blast')instr='Click the top disc of any column.';
+  else if(id==='undermine')instr='Click any cell in the column whose bottom disc should go.';
+  else if(id==='snipe')instr='Click another player\'s disc to lift it out.';
+  else if(id==='convert')instr='Click another player\'s disc to turn it into yours.';
+  else instr='Click any empty cell — even a floating one.';
+  setBanner('<b>'+p.e+' '+p.n+' selected.</b> '+instr+' <span class="muted">(−'+cost+' '+theme().cur+' if used)</span> <button id="cancelTarget" class="btn2" type="button">Cancel</button>');
+  $('#cancelTarget').onclick=cancelTarget;
+  updateHud();
+  renderPowers();
+  renderBoard();
+}
+function cancelTarget(){
+  if(!S.target)return;
+  S.target=null;
+  var msg='';
+  if(S.phase==='placing'){
+    if(S.chooser===S.turn)msg='🍬 <b>'+esc(S.names[S.turn])+'</b>, use a power or choose a column.';
+    else msg='🎁 <b>'+esc(S.names[S.chooser])+'</b>, choose a column for <b>'+esc(S.names[S.turn])+'</b>\'s disc.';
+  }
+  setBanner(msg);
+  renderPowers();
+  renderBoard();
+}
+function applyPower(r,c){
+  var t=S.target;
+  if(!t)return;
+  var who=S.turn,cost=+SET.costs[t];
+  var cell=(S.board[r]!==undefined)?S.board[r][c]:0;
+  if(t==='blast'||t==='undermine'){
+    var rr=(t==='blast')?topIn(c):(S.board[S.rows-1][c]?S.rows-1:-1);
+    if(rr<0){toast('That column is empty.');return;}
+    r=rr;
+    S.board[r][c]=0;
+  }else if(t==='snipe'||t==='convert'){
+    if(!cell||cell===who){toast('Pick a disc that belongs to another player.');return;}
+    S.board[r][c]=(t==='convert')?who:0;
+  }else{
+    if(cell){toast('Pick an empty cell.');return;}
+    S.board[r][c]=who;
+    S.lastDrop={r:r,c:c};
+  }
+  S.coins[who]=(S.coins[who]||0)-cost;
+  S.usedPower=true;
+  S.stats[who].powers++;
+  S.target=null;
+  if(t!=='convert'&&t!=='wildcard')gravity();
+  sfxPower();
+  fxPower(r,c);
+  var w=findLine(who);
+  if(w){S.winCells=w;endGame(who);return;}
+  var p=nextP(who),i;
+  for(i=1;i<S.count;i++){
+    var w2=findLine(p);
+    if(w2){S.winCells=w2;endGame(p);return;}
+    p=nextP(p);
+  }
+  setBanner('✨ <b>'+POWERS_BY[t].n+' used!</b> Now choose a column to drop your disc.');
+  updateHud();
+  renderPowers();
+  renderBoard();
+  if(SET.placeTimer)startPTimer(+SET.placeTime);
+}
+
+/* ================= game start/end ================= */
+function endGame(winner){
+  S.phase='over';
+  stopQTimer();stopPTimer();
+  S.target=null;S.aiBusy=false;
+  updateHud();renderPowers();renderBoard();
+  if(winner)sfxWin();else sfxDraw();
+  if(winner)confetti();
+  var stats='',p,st,t,acc;
+  for(p=1;p<=S.count;p++){
+    st=S.stats[p]||{correct:0,wrong:0,speakOk:0,speakNo:0,powers:0};
+    t=st.correct+st.wrong;
+    acc=t?Math.round(st.correct/t*100)+'%':'—';
+    stats+='<div class="stat-card"><h3><span class="dot d'+p+'"></span> '+esc(S.names[p])+'</h3>';
+    stats+='<div class="stat-row"><span>Correct</span><b>'+st.correct+'</b></div>';
+    stats+='<div class="stat-row"><span>Wrong</span><b>'+st.wrong+'</b></div>';
+    stats+='<div class="stat-row"><span>Accuracy</span><b>'+acc+'</b></div>';
+    stats+='<div class="stat-row"><span>Speaking ✅ / ↩️</span><b>'+st.speakOk+' / '+st.speakNo+'</b></div>';
+    if(SET.powersOn){
+      stats+='<div class="stat-row"><span>'+esc(theme().curName)+' earned / lost</span><b>'+(S.earned[p]||0)+' / '+(S.lost[p]||0)+'</b></div>';
+      stats+='<div class="stat-row"><span>Powers used</span><b>'+st.powers+'</b></div>';
+    }
+    stats+='</div>';
+  }
+  var cpuWon=(winner!==0&&isComp(winner));
+  var title,crown;
+  if(winner===0){title='🤝 Draw!';crown='🤝';}
+  else if(cpuWon){title='🤖 '+esc(S.names[2])+' wins!';crown='🤖';}
+  else{title='🏆 '+esc(S.names[winner])+' wins!';crown='🏆';}
+  var sub=(winner===0)?'The board is full — nobody connected.':(S.win+' in a row!');
+  var ov=$('#overlay');
+  ov.innerHTML='<div class="panel"><span class="big-emoji">'+crown+'</span><h1>'+title+'</h1><p class="sub">'+sub+'</p><div class="end-grid">'+stats+'</div><div class="end-actions"><button class="primary" id="againBtn" type="button">🔁 Play again</button><button class="ghostbtn" id="lobbyBtn" type="button">👥 Players &amp; mode</button><button class="ghostbtn" id="pkBtn" type="button">📚 Question packs</button></div></div>';
+  ov.classList.remove('hidden');
+  $('#againBtn').onclick=function(){clearConfetti();newGame();};
+  $('#lobbyBtn').onclick=function(){clearConfetti();showLobby();};
+  $('#pkBtn').onclick=function(){openLibrary('lib');};
+}
+function newGame(){
+  S.gameId++;
+  applyDims();
+  S.board=emptyBoard();
+  S.coins={};S.earned={};S.lost={};S.stats={};
+  var p;
+  for(p=1;p<=S.count;p++){
+    S.coins[p]=0;S.earned[p]=0;S.lost[p]=0;
+    S.stats[p]={correct:0,wrong:0,speakOk:0,speakNo:0,powers:0};
+  }
+  S.turn=1+Math.floor(Math.random()*S.count);
+  S.turnNo=1;
+  S.deck=[];
+  S.cur=null;
+  qPaused=null;pPaused=null;qTotal=0;
+  stopQTimer();stopPTimer();
+  $('#overlay').classList.add('hidden');
+  toast('🎲 '+S.names[S.turn]+' starts!');
+  startTurn();
+}
+function applyTheme(){
+  document.body.dataset.theme=SET.theme;
+  if(S.mode==='cpu')S.names[2]=theme().cpu;
+  buildAmbient();
+  updateHud();
+  renderPowers();
+}
+function showLobby(){
+  clearConfetti();
+  stopQTimer();stopPTimer();
+  qPaused=null;pPaused=null;
+  S.phase='intro';
+  S.gameId++;
+  applyDims();
+  S.board=emptyBoard();
+  S.target=null;S.winCells=[];S.aiBusy=false;S.cur=null;
+  if(S.mode==='cpu')S.names[2]=theme().cpu;
+  var ov=$('#overlay');
+  var seg=function(name,opts,val){
+    var h='<div class="seg">';
+    opts.forEach(function(o){
+      h+='<label class="seg-opt"><input type="radio" name="'+name+'" value="'+o.v+'"'+(String(o.v)===String(val)?' checked':'')+'><span>'+o.l+'</span></label>';
+    });
+    return h+'</div>';
+  };
+  var names='',p,isCpu;
+  for(p=1;p<=4;p++){
+    isCpu=(p===2&&S.mode==='cpu');
+    names+='<div class="name-field"'+(p>S.count?' hidden':'')+'><label for="pn'+p+'"><span class="dot d'+p+'"></span> '+(isCpu?'Computer':'Player '+p)+'</label>';
+    if(isCpu)names+='<div class="cpu-name">🤖 '+esc(theme().cpu)+'</div>';
+    else names+='<input id="pn'+p+'" maxlength="14" autocomplete="off" value="'+esc(S.names[p]||DEF_NAMES[p])+'">';
+    names+='</div>';
+  }
+  var cur=theme().cur;
+  var h='<div class="panel">';
+  h+='<h1>'+esc(theme().title)+'</h1>';
+  h+='<p class="sub">Answer questions to earn '+esc(theme().curName)+' and powers, then connect '+S.win+' discs.</p>';
+  h+='<div class="sec"><h3>Opponents</h3>'+seg('opp',[{v:'cpu',l:'🤖 Me vs CPU'},{v:'2',l:'🧑‍🤝‍🧑 2 players'},{v:'3',l:'👥 3 players'},{v:'4',l:'👥 4 players'}],(S.mode==='cpu'?'cpu':String(S.count)))+'</div>';
+  h+='<div class="name-grid">'+names+'</div>';
+  h+='<div class="sec"><h3>Mode preset</h3>'+seg('mps',[{v:'classic',l:'🧘 Classic · Connect 4'},{v:'blitz',l:'⚡ Blitz · Connect 5'}],(isCustom()?'':SET.preset))+'</div>';
+  h+='<div class="sec"><h3>Theme</h3><select id="lobbyTheme" class="selc">';
+  Object.keys(THEMES).forEach(function(k){
+    h+='<option value="'+k+'"'+(k===SET.theme?' selected':'')+'>'+esc(THEMES[k].name)+'</option>';
+  });
+  h+='</select></div>';
+  h+='<div class="sec"><h3>Questions</h3><div class="row"><span class="muted small">'+esc(enabledSummary())+'</span><button class="btn2" id="lobbyPacks" type="button">📚 Manage packs</button></div></div>';
+  h+='<ul class="rules">';
+  h+='<li><b>Correct:</b> +'+SET.coins+' '+cur+(SET.speedBonus?' (+1 speed bonus)':'')+' — you place your disc and may use a power.</li>';
+  h+='<li><b>Wrong:</b> '+(SET.powersOn&&+SET.penalty>0?('−'+SET.penalty+' '+cur):'no penalty')+(SET.wrongPlace==='self'?' — you still place your disc, but no power.':(SET.wrongPlace==='next'?' — the next player places your disc.':' — your drop is skipped.'))+'</li>';
+  h+='<li><b>Speaking questions:</b> marked by '+(SET.speakMode==='self'?'yourself':(SET.speakMode==='group'?'the other players':'the referee'))+' — never a penalty, always places.</li>';
+  h+='</ul>';
+  h+='<button class="primary wide" id="startBtn" type="button">▶ Start the game</button>';
+  h+='</div>';
+  ov.innerHTML=h;
+  ov.classList.remove('hidden');
+  $('#qcard').innerHTML='<div class="prompt">Ready when you are.</div><p class="muted">Pick a mode and theme, then press Start. Timers, powers, effects, question types and packs live in the ☰ menu.</p>';
+  setBanner('Welcome! Open ☰ for timers, powers, themes and question packs.');
+  updateHud();renderPowers();renderBoard();
+
+  $$('input[name="opp"]',ov).forEach(function(r){
+    r.onchange=function(){
+      readNames();
+      var v=r.value;
+      S.mode=(v==='cpu')?'cpu':'local';
+      S.count=(v==='cpu')?2:+v;
+      if(S.mode!=='cpu'){
+        var cpuNames={};
+        Object.keys(THEMES).forEach(function(k){cpuNames[THEMES[k].cpu]=true;});
+        if(cpuNames[S.names[2]])S.names[2]='Sky';
+      }
+      showLobby();
+    };
+  });
+  $$('input[name="mps"]',ov).forEach(function(r){
+    r.onchange=function(){
+      if(!r.checked)return;
+      readNames();
+      applyPreset(r.value);
+      showLobby();
+    };
+  });
+  $('#lobbyTheme').onchange=function(e){
+    readNames();
+    SET.theme=e.target.value;
+    saveSettings();
+    applyTheme();
+    showLobby();
+  };
+  $('#lobbyPacks').onclick=function(){openLibrary('lib');};
+  $('#startBtn').onclick=function(){
+    readNames();
+    var p2;
+    for(p2=1;p2<=S.count;p2++){
+      if(!(S.mode==='cpu'&&p2===2)&&!S.names[p2])S.names[p2]=DEF_NAMES[p2];
+    }
+    newGame();
+  };
+}
+function readNames(){
+  var p,el;
+  for(p=1;p<=4;p++){
+    el=$('#pn'+p);
+    if(el&&el.value.trim())S.names[p]=el.value.trim().slice(0,14);
+  }
+}
+
+/* ================= menu ================= */
+function renderMenu(){
+  var c=isCustom();
+  function sw(k,l,v){return '<label class="sw"><input type="checkbox" data-k="'+k+'"'+(v?' checked':'')+'><span>'+l+'</span></label>';}
+  function numIn(k,v,min,max){return '<input type="number" class="num" data-k="'+k+'" value="'+v+'" min="'+min+'" max="'+max+'" step="1">';}
+  function sel(k,v,opts){
+    var h='<select class="selc" data-k="'+k+'">',i;
+    for(i=0;i<opts.length;i++){
+      h+='<option value="'+opts[i].v+'"'+(String(opts[i].v)===String(v)?' selected':'')+'>'+opts[i].l+'</option>';
+    }
+    return h+'</select>';
+  }
+  var h='<div class="panel">';
+  h+='<div class="phead"><div><h1>⚙️ Settings</h1><p class="sub">Preset: <b>'+(c?('Custom (based on '+SET.preset+')'):(SET.preset==='classic'?'Classic':'Blitz'))+'</b> · timer and rule changes apply from the next question or turn. Board size applies at the next game.</p></div><button class="btn2" id="menuClose" type="button">✕ Close</button></div>';
+
+  h+='<div class="sec"><h3>Mode presets</h3><div class="seg">';
+  h+='<label class="seg-opt"><input type="radio" name="ps" value="classic"'+((!c&&SET.preset==='classic')?' checked':'')+'><span>🧘 Classic</span></label>';
+  h+='<label class="seg-opt"><input type="radio" name="ps" value="blitz"'+((!c&&SET.preset==='blitz')?' checked':'')+'><span>⚡ Blitz</span></label>';
+  h+='</div>';
+  h+='<div class="row"><span class="lbl">Connect length (next game)</span>'+sel('win',SET.win,[{v:4,l:'Connect 4 · 7×6'},{v:5,l:'Connect 5 · 9×7'}])+'</div>';
+  h+='<div class="row"><span class="lbl">Effects</span>'+sel('effects',SET.effects,[{v:'full',l:'Full'},{v:'light',l:'Subtle'},{v:'off',l:'Off'}])+'</div></div>';
+
+  h+='<div class="sec"><h3>Timers</h3>'+sw('qTimer','Question timer',SET.qTimer);
+  h+='<div class="row"><span class="lbl">Multiple-choice seconds</span>'+numIn('qTime',SET.qTime,5,60)+'</div>';
+  h+='<div class="row"><span class="lbl">Gap seconds</span>'+numIn('qGapTime',SET.qGapTime,5,90)+'</div>';
+  h+=sw('placeTimer','Placement timer',SET.placeTimer);
+  h+='<div class="row"><span class="lbl">Placement seconds</span>'+numIn('placeTime',SET.placeTime,5,60)+'</div>';
+  h+=sw('speedBonus','Speed bonus (+1 for fast correct answers)',SET.speedBonus)+'</div>';
+
+  h+='<div class="sec"><h3>Powers &amp; currency</h3>'+sw('powersOn','Powers and coins',SET.powersOn);
+  POWERS.forEach(function(p){
+    h+='<div class="row"><span class="lbl">'+p.e+' '+p.n+(p.c5?' <span class="muted small">(Connect 5 only)</span>':'')+'</span>';
+    h+=sw('powers.'+p.id,'On',!!SET.powers[p.id]);
+    h+=numIn('costs.'+p.id,SET.costs[p.id],1,30)+'<span class="muted small">coins</span></div>';
+  });
+  h+='<div class="row"><span class="lbl">Correct answer earns</span>'+numIn('coins',SET.coins,1,6)+'</div></div>';
+
+  h+='<div class="sec"><h3>On a wrong answer</h3><div class="row"><span class="lbl">Placement</span>'+sel('wrongPlace',SET.wrongPlace,[{v:'self',l:'You place anyway'},{v:'next',l:'Next player places for you'},{v:'skip',l:'Skip the drop'}])+'</div>';
+  h+='<div class="row"><span class="lbl">Coin penalty (0–4)</span>'+numIn('penalty',SET.penalty,0,4)+'</div></div>';
+
+  h+='<div class="sec"><h3>Question types</h3>'+sw('qTypes.mc','Multiple choice',SET.qTypes.mc)+sw('qTypes.gap','Fill the gap / typed',SET.qTypes.gap)+sw('qTypes.speak','Speaking / discussion',SET.qTypes.speak);
+  h+='<div class="row"><span class="lbl">Speaking is judged by</span>'+sel('speakMode',SET.speakMode,[{v:'self',l:'Self-report'},{v:'group',l:'Other players'},{v:'teacher',l:'Teacher / referee'}])+'</div>';
+  h+=sw('speakCoins','Speaking earns coins when marked done',SET.speakCoins)+'</div>';
+
+  h+='<div class="sec"><h3>Look &amp; feel</h3><div class="row"><span class="lbl">Theme</span>'+sel('theme',SET.theme,Object.keys(THEMES).map(function(k){return {v:k,l:THEMES[k].name};}))+'</div>';
+  h+=sw('sound','Sound',SET.sound);
+  h+='<p class="muted small">Themes change colours, discs, title, currency and background motion. Seasonal themes have a starter pack in the library.</p></div>';
+
+  h+='<div class="sec"><h3>Question packs</h3><div class="row"><span class="muted small">'+esc(enabledSummary())+'</span><button class="btn2" id="menuPacks" type="button">📚 Manage packs &amp; LLM template</button></div></div>';
+  h+='<div class="row"><button class="btn2" id="resetBtn" type="button">↺ Reset rules to the '+SET.preset+' preset</button></div>';
+  h+='</div>';
+
+  var ov=$('#menuOverlay');
+  ov.innerHTML=h;
+  $('#menuClose').onclick=closeMenu;
+  $('#menuPacks').onclick=function(){ov.classList.add('hidden');openLibrary('lib');};
+  $('#resetBtn').onclick=function(){applyPreset(SET.preset);renderMenu();toast('Preset restored.');};
+  $$('input[name="ps"]',ov).forEach(function(r){
+    r.onchange=function(){
+      if(!r.checked)return;
+      applyPreset(r.value);
+      renderMenu();
+    };
+  });
+  $$('input[data-k],select[data-k]',ov).forEach(function(el){
+    el.onchange=function(){
+      var k=el.dataset.k,v;
+      if(el.type==='checkbox')v=el.checked;
+      else if(el.type==='number'){
+        v=+el.value||0;
+        v=Math.max(+el.min,Math.min(+el.max,v));
+      }else if(k==='win'){
+        v=+el.value;
+      }else{
+        v=el.value;
+      }
+      setPath(SET,k,v);
+      saveSettings();
+      if(k==='theme'||k==='effects')applyTheme();
+      else{updateHud();renderPowers();}
+      renderMenu();
+    };
+  });
+}
+function openMenu(){
+  pauseAll();
+  renderMenu();
+  $('#menuOverlay').classList.remove('hidden');
+}
+function closeMenu(){
+  $('#menuOverlay').classList.add('hidden');
+  resumeAll();
+  updateHud();
+}
+function openLibrary(tab){
+  libTab=tab||'lib';
+  $('#menuOverlay').classList.add('hidden');
+  pauseAll();
+  renderLibrary();
+  $('#packOverlay').classList.remove('hidden');
+}
+function closeLibrary(){
+  $('#packOverlay').classList.add('hidden');
+  resumeAll();
+  updateHud();
+  renderPowers();
+}
+
+/* ================= library ================= */
+var libTab='lib',libResults=[],libPrefill=null;
+
+function typeCounts(p){
+  var t={mc:0,gap:0,speak:0};
+  p.questions.forEach(function(q){t[q.type]=(t[q.type]||0)+1;});
+  return t;
+}
+function previewQ(q){
+  var ans='';
+  if(q.type==='mc')ans=q.answer;
+  else if(q.type==='gap')ans=(q.answers||[]).join(' / ');
+  else ans=q.sample||'';
+  return '<div class="pq"><div class="pp">'+esc(q.prompt)+'<span class="ttag">'+q.type+'</span></div><div class="pa">'+esc(ans)+'</div></div>';
+}
+function renderLibrary(){
+  var ov=$('#packOverlay');
+  var tabs=[['lib','📚 Library'],['imp','📥 Import'],['tpl','🤖 LLM template']];
+  var body='';
+  if(libTab==='lib'){
+    var en=0,tot=0,cards='';
+    allPacks().forEach(function(p){
+      var on=(ENABLED[p.id]!==false),n=p.questions.length,tc=typeCounts(p);
+      if(on)en+=n;
+      tot+=n;
+      cards+='<div class="pack-card"><div class="pmain">';
+      cards+='<label class="pcheck"><input type="checkbox" data-en="'+esc(p.id)+'"'+(on?' checked':'')+'><span class="ptitle2">'+esc(p.name)+'</span></label>';
+      cards+='<span class="badge">'+(p.builtin?'built-in':'imported')+'</span>';
+      cards+='<span class="pcount">'+n+' q · '+tc.mc+' mc · '+tc.gap+' gap · '+tc.speak+' speak</span>';
+      cards+='</div>';
+      if(p.description)cards+='<div class="pdesc">'+esc(p.description)+'</div>';
+      cards+='<details class="prev"><summary>Preview</summary><div class="plist">';
+      p.questions.slice(0,50).forEach(function(q){cards+=previewQ(q);});
+      if(n>50)cards+='<div class="pdesc">…and '+(n-50)+' more</div>';
+      cards+='</div></details>';
+      if(!p.builtin){
+        cards+='<div class="row"><button class="btn2" type="button" data-exp="'+esc(p.id)+'">⬇ Export</button><button class="btn2 danger" type="button" data-del="'+esc(p.id)+'">🗑 Delete</button></div>';
+      }
+      cards+='</div>';
+    });
+    body+='<div class="ltop"><div class="muted small"><b>'+en+' questions enabled</b> of '+tot+' in '+allPacks().length+' packs.';
+    if(en===0)body+=' ⚠️ Nothing is enabled — enable at least one pack.';
+    else if(en<10)body+=' ⚠️ Small pool — questions will repeat quickly.';
+    body+='</div><div class="row"><button class="btn2" id="goImp" type="button">📥 Import</button><button class="btn2" id="goTpl" type="button">🤖 LLM template</button></div></div>';
+    body+=cards;
+  }else if(libTab==='imp'){
+    body+='<div class="sec"><div class="row"><label class="file-btn">📂 Upload JSON<input type="file" id="fileIn" accept=".json,.txt,application/json,text/plain"></label><span class="muted small">…or paste JSON below. One pack object, a bare list of questions, or {"packs":[…]}</span></div>';
+    body+='<textarea id="impText" class="import-text" spellcheck="false" placeholder=\'{"pack":"My pack","questions":[…]}\'></textarea>';
+    body+='<div class="row"><button class="primary" id="impBtn" type="button">Check &amp; preview</button><button class="btn2" id="impClear" type="button">Clear</button></div><div id="impStatus" class="istatus"></div><div id="impResults"></div></div>';
+  }else{
+    body+=templateHTML();
+  }
+  ov.innerHTML='<div class="panel" style="max-width:980px"><div class="phead"><div><h1>📚 Question packs</h1><p class="sub">Import any topic. Multiple choice, fill-the-gap and speaking questions can live in one pack.</p></div><button class="btn2" id="libClose" type="button">✕ Close</button></div><div class="tabs">'+
+    tabs.map(function(t){return '<button class="tab'+(libTab===t[0]?' active':'')+'" type="button" data-tab="'+t[0]+'">'+t[1]+'</button>';}).join('')+
+    '</div>'+body+'</div>';
+  $('#libClose').onclick=closeLibrary;
+  $$('.tab',ov).forEach(function(b){
+    b.onclick=function(){libTab=b.dataset.tab;renderLibrary();};
+  });
+  if(libTab==='lib'){
+    $('#goImp').onclick=function(){libTab='imp';renderLibrary();};
+    $('#goTpl').onclick=function(){libTab='tpl';renderLibrary();};
+    $$('input[data-en]',ov).forEach(function(c){
+      c.onchange=function(){
+        ENABLED[c.dataset.en]=c.checked;
+        savePacks();
+        renderLibrary();
+      };
+    });
+    $$('button[data-exp]',ov).forEach(function(b){
+      b.onclick=function(){
+        var p=null;
+        IMPORTED.forEach(function(x){if(x.id===b.dataset.exp)p=x;});
+        if(p)download(safeName(p.name)+'.json',JSON.stringify(packToExport(p),null,2));
+      };
+    });
+    $$('button[data-del]',ov).forEach(function(b){
+      b.onclick=function(){
+        if(!confirm('Delete this imported pack?'))return;
+        IMPORTED=IMPORTED.filter(function(x){return x.id!==b.dataset.del;});
+        delete ENABLED[b.dataset.del];
+        savePacks();
+        renderLibrary();
+        toast('Pack deleted.');
+      };
+    });
+  }else if(libTab==='imp'){
+    var ta=$('#impText');
+    if(libPrefill){ta.value=libPrefill;libPrefill=null;}
+    $('#impClear').onclick=function(){
+      ta.value='';
+      $('#impStatus').className='istatus';
+      $('#impStatus').textContent='';
+      $('#impResults').innerHTML='';
+    };
+    $('#impBtn').onclick=function(){runImport();};
+    $('#fileIn').onchange=function(e){
+      var f=e.target.files&&e.target.files[0];
+      if(!f)return;
+      var r=new FileReader();
+      r.onload=function(){ta.value=String(r.result||'');runImport();};
+      r.readAsText(f);
+    };
+  }else{
+    wireTemplate();
+  }
+}
+function runImport(){
+  var txt=$('#impText').value,st=$('#impStatus'),box=$('#impResults'),i;
+  box.innerHTML='';
+  libResults=[];
+  if(!txt.trim()){
+    st.className='istatus error';
+    st.textContent='Paste or upload some JSON first.';
+    return;
+  }
+  var res=parseImport(txt);
+  var errs=[];
+  res.forEach(function(r){if(r.pack)libResults.push(r);else errs.push(r);});
+  if(!libResults.length){
+    st.className='istatus error';
+    st.textContent='❌ '+errs.map(function(e){return e.err;}).join(' | ');
+    return;
+  }
+  st.className='istatus ok';
+  st.textContent='✅ '+libResults.length+' pack'+(libResults.length>1?'s':'')+' ready to add.'+(errs.length?(' ⚠️ '+errs.length+' could not be read.'):'');
+  var html='';
+  for(i=0;i<libResults.length;i++){
+    var g=libResults[i],p=g.pack,tc=typeCounts(p);
+    html+='<div class="pack-card"><div class="pmain"><span class="ptitle2">'+esc(p.name)+'</span><span class="badge">'+p.questions.length+' questions · '+tc.mc+' mc · '+tc.gap+' gap · '+tc.speak+' speak</span></div>';
+    if(p.description)html+='<div class="pdesc">'+esc(p.description)+'</div>';
+    html+='<div class="plist">';
+    p.questions.slice(0,4).forEach(function(q){html+=previewQ(q);});
+    html+='</div>';
+    var notes=(g.warn||[]).concat((g.skip||[]).map(function(s){return s+' — skipped';}));
+    if(notes.length){
+      html+='<details class="prev"><summary>⚠️ '+notes.length+' notes</summary><div class="plist">';
+      notes.forEach(function(w){html+='<div class="pq"><div class="pp">'+esc(w)+'</div></div>';});
+      html+='</div></details>';
+    }
+    html+='<div class="row"><button class="primary" type="button" data-add="'+i+'">✚ Add to library</button></div></div>';
+  }
+  if(errs.length){
+    html+='<div class="istatus warning">'+errs.map(function(e){return '⚠️ '+esc(e.err);}).join('<br>')+'</div>';
+  }
+  box.innerHTML=html;
+  $$('button[data-add]',box).forEach(function(b){
+    b.onclick=function(){
+      var g=libResults[+b.dataset.add];
+      if(!g)return;
+      var p=g.pack;
+      IMPORTED.push(p);
+      ENABLED[p.id]=true;
+      savePacks();
+      b.disabled=true;
+      b.textContent='✓ Added';
+      toast('Added "'+p.name+'".');
+    };
+  });
+}
+
+/* ================= LLM template ================= */
+var EXAMPLE_PACK={
+  pack:'Space B1',
+  description:'A short example pack with all three question types.',
+  categories:{space:{label:'Space',icon:'🚀'}},
+  questions:[
+    {id:'sp1',category:'space',type:'mc',prompt:'Which planet is closest to the Sun?',options:['Mercury','Venus','Earth','Mars'],answer:'Mercury',why:'Mercury orbits the Sun at about 58 million km — closer than any other planet.'},
+    {id:'sp2',category:'space',type:'gap',prompt:'A person who travels into space is called an ______.',answers:['astronaut'],why:'An astronaut travels into space; the prefix astro- means star.'},
+    {id:'sp3',category:'space',type:'speak',prompt:'Would you like to travel into space? Why or why not? Talk for 30 seconds.',tips:['Give your opinion','Give two reasons','Mention one worry'],sample:'I would love to travel into space because I want to see the Earth from above. I would worry about being far from my family, but it would be a unique experience.'}
+  ]
+};
+function blankTemplate(){
+  return {
+    pack:'Pack title',
+    description:'One line about the pack.',
+    categories:{cat1:{label:'Category label',icon:'📝'}},
+    questions:[
+      {id:'q1',category:'cat1',type:'mc',prompt:'Question text',options:['Correct answer','Wrong answer','Wrong answer'],answer:'Correct answer',why:'Why this is right.'},
+      {id:'q2',category:'cat1',type:'gap',prompt:'Complete the sentence: The sky is ___.',answers:['blue'],why:'Explanation.'},
+      {id:'q3',category:'cat1',type:'speak',prompt:'Talk for 30 seconds about …',tips:['Tip 1','Tip 2'],sample:'A short model answer.',why:''}
+    ]
+  };
+}
+function buildPrompt(){
+  function v(id){var el=$('#'+id);return el?el.value:'';}
+  var types=[];
+  if($('#tpMc')&&$('#tpMc').checked)types.push('multiple choice ("mc")');
+  if($('#tpGap')&&$('#tpGap').checked)types.push('fill the gap ("gap")');
+  if($('#tpSpeak')&&$('#tpSpeak').checked)types.push('speaking/discussion ("speak")');
+  var lines=[
+    'You are a quiz writer. Create a question pack and return it as ONE JSON object. Return ONLY the JSON: no commentary, no markdown code fences.','',
+    'TOPIC: '+v('tpTopic'),
+    'LEVEL / AUDIENCE: '+v('tpLevel'),
+    'LANGUAGE: '+v('tpLang'),
+    'NUMBER OF QUESTIONS: '+v('tpCount'),
+    'QUESTION TYPES: '+(types.join(', ')||'multiple choice ("mc")'),
+    'PACK NAME: '+(v('tpName')||'a short, clear title'),'',
+    'FORMAT',
+    '{"pack":"<title>","description":"<one line>","categories":{"<id>":{"label":"<Label>","icon":"<emoji>"}},"questions":[...]}','',
+    'Every question is an object with "id" (unique), "category" (one of the category ids), "type", "prompt", and for mc/gap a "why" (1-2 short sentences explaining the answer).',
+    '- type "mc": add "options" (3-4 strings, all plausible and clearly different) and "answer" = the EXACT text of the correct option.',
+    '- type "gap": add "answers" (array; the correct answer first, then accepted alternatives or spellings). Optionally put ___ in the prompt where the blank goes.',
+    '- type "speak": no answer. Add "tips" (2-3 short discussion prompts) and "sample" (a good model answer of 2-3 sentences).','',
+    'RULES',
+    '- Keep prompts short, clear and right for the level. Exactly one correct answer for mc and gap.',
+    '- Do not repeat or near-repeat questions. Mix the types throughout the pack.',
+    '- Use plain text, no HTML. Output valid JSON only.'
+  ];
+  return lines.join('\n');
+}
+function templateHTML(){
+  return '<div class="sec"><h3>1. Describe the pack you want</h3>'+
+    '<div class="row"><span class="lbl">Topic</span><input id="tpTopic" class="tin" value="Space and astronomy"></div>'+
+    '<div class="row"><span class="lbl">Level / audience</span><input id="tpLevel" class="tin" value="B1 English learners, teenagers"></div>'+
+    '<div class="row"><span class="lbl">Number of questions</span><input id="tpCount" class="tin" type="number" value="20" min="5" max="100"></div>'+
+    '<div class="row"><span class="lbl">Language</span><input id="tpLang" class="tin" value="English"></div>'+
+    '<div class="row"><span class="lbl">Question types</span>'+
+    '<label class="sw"><input type="checkbox" id="tpMc" checked><span>Multiple choice</span></label>'+
+    '<label class="sw"><input type="checkbox" id="tpGap" checked><span>Fill the gap</span></label>'+
+    '<label class="sw"><input type="checkbox" id="tpSpeak" checked><span>Speaking</span></label></div>'+
+    '<div class="row"><span class="lbl">Pack name (optional)</span><input id="tpName" class="tin" placeholder="e.g. Space B1"></div></div>'+
+    '<div class="sec"><h3>2. Copy this prompt into any LLM</h3><pre id="llmPrompt" class="prompt-box"></pre>'+
+    '<div class="row"><button class="btn2" id="copyPrompt" type="button">📋 Copy prompt</button><button class="btn2" id="dlPrompt" type="button">⬇ Prompt .txt</button><button class="btn2" id="dlTemplate" type="button">⬇ Blank template .json</button><button class="btn2" id="dlExample" type="button">⬇ Filled example .json</button><button class="btn2" id="loadExample" type="button">↩ Load example into Import</button></div>'+
+    '<p class="muted small">Paste the LLM\'s answer into the Import tab. Fenced JSON and small slips are tolerated, and every question is checked before it is added.</p></div>';
+}
+function wireTemplate(){
+  var upd=function(){var p=$('#llmPrompt');if(p)p.textContent=buildPrompt();};
+  upd();
+  $$('.tin,#tpMc,#tpGap,#tpSpeak',$('#packOverlay')).forEach(function(el){
+    el.oninput=upd;el.onchange=upd;
+  });
+  $('#copyPrompt').onclick=function(){copyText(buildPrompt());};
+  $('#dlPrompt').onclick=function(){download('llm-prompt.txt',buildPrompt(),'text/plain');};
+  $('#dlTemplate').onclick=function(){download('question-pack-template.json',JSON.stringify(blankTemplate(),null,2));};
+  $('#dlExample').onclick=function(){download('space-b1-example.json',JSON.stringify(EXAMPLE_PACK,null,2));};
+  $('#loadExample').onclick=function(){
+    libPrefill=JSON.stringify(EXAMPLE_PACK,null,2);
+    libTab='imp';
+    renderLibrary();
+  };
+}
+
+/* ================= init ================= */
+function init(){
+  loadSettings();
+  loadPacks();
+  document.body.dataset.theme=SET.theme;
+  S.names={1:'Ruby',2:(S.mode==='cpu'?theme().cpu:'Sky'),3:'Mint',4:'Violet'};
+  applyDims();
+  applyTheme();
+
+  var b=$('#board');
+  b.addEventListener('click',function(e){
+    var cell=e.target&&e.target.closest?e.target.closest('.cell'):null;
+    if(!cell)return;
+    handleCell(+cell.dataset.r,+cell.dataset.c);
+  });
+  b.addEventListener('mouseover',function(e){
+    if(S.phase!=='placing'||S.target||S.aiBusy)return;
+    var cell=e.target&&e.target.closest?e.target.closest('.cell'):null;
+    if(!cell)return;
+    $$('.cell.colh',b).forEach(function(x){x.classList.remove('colh');});
+    var c=+cell.dataset.c,r,idx;
+    for(r=0;r<S.rows;r++){
+      idx=r*S.cols+c;
+      if(b.children[idx])b.children[idx].classList.add('colh');
+    }
+  });
+  b.addEventListener('mouseleave',function(){
+    $$('.cell.colh',b).forEach(function(x){x.classList.remove('colh');});
+  });
+  $('#soundBtn').onclick=function(){
+    SET.sound=!SET.sound;
+    saveSettings();
+    updateHud();
+    if(SET.sound)beep(660,.07);
+  };
+  $('#menuBtn').onclick=openMenu;
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){
+      if(S.target){cancelTarget();return;}
+      if(!$('#packOverlay').classList.contains('hidden')){closeLibrary();return;}
+      if(!$('#menuOverlay').classList.contains('hidden')){closeMenu();return;}
+      return;
+    }
+    if(S.phase==='question'&&S.cur&&S.cur.type==='mc'&&!isComp(S.turn)){
+      if(!$('#menuOverlay').classList.contains('hidden')||!$('#packOverlay').classList.contains('hidden'))return;
+      var pos='abcdef'.indexOf(e.key.toLowerCase());
+      if(pos>=0&&!e.metaKey&&!e.ctrlKey&&!e.altKey){
+        var btn=$$('#qcard .option')[pos];
+        if(btn&&!btn.disabled)btn.click();
+      }
+    }
+  });
+  showLobby();
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',init);
+}else{
+  init();
+}
+})();
+</script>
+</body>
+</html>
